@@ -5,7 +5,7 @@ Memory-compression and low-precision training primitives for OpenFrugal-Dense v4
      - Never materializes the (B*T, V) logit tensor in VRAM
      - Supports z-loss and arbitrary reduction ("mean", "none") with exact gradients
   3. Blockwise 8-Bit Optimizer State Quantization + Optional Pinned CPU Offload
-     - Signed INT8 blockwise quantization (block_size=256) for 1st-moment / Muon buffers
+ *     - Signed INT8 blockwise quantization (block_size=128) for 1st-moment / Muon buffers
      - Sqrt-compressed UINT8 blockwise quantization for non-negative 2nd moments (v_t)
 """
 from __future__ import annotations

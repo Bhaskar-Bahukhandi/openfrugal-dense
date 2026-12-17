@@ -367,7 +367,7 @@ def make_fig5_v5_1b_and_chinchilla() -> None:
     ax2.xaxis.set_minor_formatter(NullFormatter())
     ax2.set_xlabel("Training FLOPs (log scale)")
     ax2.set_ylabel("5-Domain Mean BPB (lower = better)")
-    ax2.set_title("(b) True Chinchilla 20.4D Scaling (v5 Beats Base & v4)")
+    ax2.set_title("(b) Chinchilla 20.4D Scaling (v5 Beats Base & v4)")
     ax2.grid(True, alpha=0.25)
     ax2.legend(fontsize=7.1, loc="upper right")
 
@@ -427,13 +427,13 @@ def make_fig6_v6_kaggle_llama_7b() -> None:
     raw_pts = [runs[n] for n in ("l_llama_v6_raw_050", "l_llama_v6_raw_100")]
 
     ax2.plot([r["flops"] for r in bal_pts], [r["mean_5dom_bpb"] for r in bal_pts],
-             "o-", color="#1f77b4", lw=2.3, ms=6.8, label=f"v6 Balanced (2.52x FLOP, {bal_pts[-1]['mean_5dom_bpb']:.4f})")
+             "o-", color="#1f77b4", lw=2.3, ms=6.8, label=f"v6 Balanced (2.52x iso-m5; 1x: {bal_pts[-1]['mean_5dom_bpb']:.4f}, 4/5 NI)")
     ax2.plot([r["flops"] for r in raw_pts], [r["mean_5dom_bpb"] for r in raw_pts],
-             "^-", color="#2ca02c", lw=2.1, ms=6.6, label=f"v6 Raw Web Algo (2.15x FLOP, {raw_pts[-1]['mean_5dom_bpb']:.4f}, 5/5 TOST)")
+             "^-", color="#2ca02c", lw=2.1, ms=6.6, label=f"v6 Raw Web (2.15x iso-m5; 1x: {raw_pts[-1]['mean_5dom_bpb']:.4f}, 5/5 Holm NI)")
     ax2.scatter([b_r["flops"]], [b_r["mean_5dom_bpb"]], s=105, marker="X", color="#d62728", zorder=5,
                 label=f"Llama-3 Base 2023 1x ({b_r['mean_5dom_bpb']:.4f})")
     ax2.axhline(b_r["mean_5dom_bpb"], color="#d62728", ls=":", lw=1.2)
-    ax2.annotate("Both 0.50x beat Base\n(1.20x-1.21x faster wall)", xy=(1.0e16, 1.6089), xytext=(5.5e15, 1.579),
+    ax2.annotate("0.50x beats Base mean5\n(1.20-1.21x faster; 1-2/5 NI)", xy=(1.0e16, 1.6089), xytext=(5.4e15, 1.579),
                  arrowprops=dict(arrowstyle="->", color="#1f77b4"), fontsize=7.6, color="#1f77b4")
     ax2.set_xscale("log")
     ax2.xaxis.set_major_locator(FixedLocator([5.0e15, 1.0e16, 2.0e16]))
