@@ -11,12 +11,12 @@
 - **Grouped-Query Attention (`GQA`)** (`q_proj`, `k_proj`, `v_proj` with `n_kv_head < n_head`, preserving `d_head` and GQA ratio `n_head // n_kv_head` across stage growth)
 - **SwiGLU MLP** (`w_gate`, `w_up`, `w_down` with 64-aligned inner width `swiglu_hidden(d)`)
 - **Learned RMSNorm gains** (`norm_attn_w`, `norm_mlp_w`, `norm_f_w`)
-- **Untied output head** (`lm_head.weight` separate from `emb.weight`, `tie_embeddings=False`, routed cleanly to `CautiousAdamW`) + optional **QK-Norm** & **RoPE**
+- **Untied output head** (`lm_head.weight` separate from `emb.weight`, `tie_embeddings=False`, routed directly to `CautiousAdamW`) + optional **QK-Norm** & **RoPE**
 
 Verified on two full **Kaggle GPU kernels** (`openfrugal-v6-mem-3b-7b` and `openfrugal-v6-chinchilla-33m`) plus **42/42 local & in-container unit/regression tests**:
 
 1. **Universal Llama-3/Qwen Chinchilla `20D` Results (`24.98M` total / `12.39M` non-emb, $F_C = 2.00 \times 10^{16}$ FLOPs, single-seed `seed=0`):**
-   - **Full Compute (`1.00×` $F_C$):** Pure-algorithmic **`l_llama_v6_raw_100`** on identical `raw_web_200m` reaches **`mean5 = 1.5862` bpb** vs baseline **`1.6278`**, passing **`5/5` raw and Holm-corrected one-sided Welch non-inferiority ($\max p_{\text{Holm}} = 0.0234$)** across every domain and slashing LAMBADA perplexity (`1,843.2 -> 1,553.7`, `8.2%` vs `6.0%`), at `9,043.9s` vs `5,442.1s` uncompiled equal-FLOP wall-clock (`1.66×` slower step time without `torch.compile`). **Balanced (`l_llama_v6_bal_100`):** Reaches **`mean5 = 1.5724` bpb** (`-0.0554` bpb improvement), **`HellaSwag = 35.0%`** (`+1.8 pp` over `33.2%`), **`4/5` Holm NI**, and exact `0.0000` bpb drift across every 2D growth step (`9,008.7s`).
+   - **Full Compute (`1.00×` $F_C$):** Pure-algorithmic `l_llama_v6_raw_100` on identical `raw_web_200m` reaches `mean5 = 1.5862` bpb vs baseline `1.6278`, passing **`5/5` raw and Holm-corrected one-sided Welch non-inferiority ($\max p_{\text{Holm}} = 0.0234$)** across every domain and lowering LAMBADA perplexity (`1,843.2 -> 1,553.7`, `8.2%` vs `6.0%`), at `9,043.9s` vs `5,442.1s` uncompiled equal-FLOP wall-clock (`1.66×` slower step time without `torch.compile`). Balanced `l_llama_v6_bal_100` reaches `mean5 = 1.5724` bpb (`-0.0554` bpb improvement), `HellaSwag = 35.0%` (`+1.8 pp` over `33.2%`), `4/5` Holm NI, and `0.0000` bpb drift across every 2D growth step (`9,008.7s`).
    - **Half Compute (`0.50×` $F_C$, Iso-mean5-BPB Savings):** Already at `0.50×` FLOPs, `l_llama_v6_bal_050` (`1.6089`) and `l_llama_v6_raw_050` (`1.6237`) beat `l_llama_base_2023_100` (`1.6278`) in `mean5` bpb while running **`1.21×` and `1.20×` faster in wall-clock** (`4,510.2s` and `4,529.2s` vs `5,442.1s`), yielding **`2.52×` (`2.5236×`) balanced** and **`2.15×` (`2.1541×`) raw-web** iso-mean5 FLOP-savings estimates—though passing per-domain NI on only **`2/5`** (`bal_050`: `code`, `edu`) and **`1/5`** (`raw_050`: `code` only) domains respectively.
 2. **16 GB T4 Peak-Memory Probes (`0.46B -> 3.46B` actual params):** Standard FP32 AdamW (`base_2023`) runs at `0.46B` (`9,168 MB`) and **OOMs at `0.89B`** (`1.04B` config). `v4_pure_gpu` reaches `2.77B` (`14,844 MB`) and OOMs at `3.46B`. All four `v5` fused-backward modes fit **`3.46B` actual Llama-3/Qwen parameters (`5.04B` config)** inside 16 GB T4 (`10,183 MB` GPU VRAM with `v5_8bit_fused_cpu`/`v5_4bit_fused_cpu`, leaving $>5\text{ GB}$ VRAM headroom; `12,458 MB` pure GPU via `4-bit-GRASP`), while `5.91B` OOMs across all modes (`14.30 GiB` GPU / `23.96 GB` RSS). (Peak-memory probes test forward + backward + optimizer stepping, not full convergence training.)
 3. **Live `1.10B` (`1.52B` config) 25-Step Loss-Descent Check & Linux `torch.compile`:** On a 16 GB T4 in FP16 with `v5_8bit_fused_cpu`, cross-entropy on a `1,097.16M`-parameter Llama-3/Qwen model dropped monotonically **`10.8024 -> 0.0023`** over a 25-step sanity check (`418.1s`) in **`4,075.5 MB` peak GPU VRAM** (`5,130.3 MB` Host RSS — fitting under a 4.29 GB GPU). On Linux T4, `torch.compile` accelerated `d=512, L=8` Llama-3 training by **`1.80×`** (`162.10 ms -> 90.08 ms/step`).
@@ -41,7 +41,7 @@ Verification (`tests/test_v6_universal_llama.py`): `< 5e-4` exact FP32 logit ide
 
 ## 3. FP16 Multi-Optimizer `GradScaler` Bug Discovered & Fixed on Turing (`T4`)
 
-During Kaggle Kernel 2 v1 (`precision="fp16"` on Turing `sm_75`, which lacks native BF16 Tensor Cores), `l_llama_base_2023_100` (single `AdamW` optimizer) succeeded cleanly, while both `v6` workers (`[PolarNorMuon, CautiousAdamW]`) crashed with `AssertionError: grow2d not identity! stage=1/2 nan -> nan`.
+During Kaggle Kernel 2 v1 (`precision="fp16"` on Turing `sm_75`, which lacks native BF16 Tensor Cores), `l_llama_base_2023_100` (single `AdamW` optimizer) completed without error, while both `v6` workers (`[PolarNorMuon, CautiousAdamW]`) crashed with `AssertionError: grow2d not identity! stage=1/2 nan -> nan`.
 
 - **Root Cause (reproduced locally):** When a single FP16 micro-batch gradient overflowed to `NaN`/`Inf` in `CautiousAdamW` (`emb.weight.grad`) while `PolarNorMuon` gradients remained finite, `scaler.unscale_(o)` recorded `found_inf=1` only on `CautiousAdamW` and `found_inf=0` on `PolarNorMuon`. Calling `torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)` then computed `total_norm = nan`, multiplying `PolarNorMuon`'s finite gradients by `nan`, after which `scaler.step(PolarNorMuon)` saw `found_inf=0` and wrote `NaN` into all 2D weights.
 - **Fix (`openfrugal/train.py`, lines 712–756):** Capture `grad_norm` (and `aux_norm` when present) after unscaling; only charge Newton–Schulz FLOPs and execute `scaler.step(o)` / `o.step()` when `torch.isfinite(grad_norm)` is `True` across all parameter groups, while always clearing gradients and calling `scaler.update()`.
@@ -92,7 +92,7 @@ From `results/kaggle_v6/chinchilla_33m/v6_kaggle_chinchilla_summary.json` (`2× 
 | `l_llama_v6_raw_050` | $1.00\times 10^{16}$ (`0.50×`) | 395.82M (`1.88×` raw) | 12,792 | **1.6237** | 1.4321 | 1.3339 | 1.6670 | 2.4102 | 1.2756 | 1/5 (1/5) | 33.4% | 33.2% | 2,147.0 (6.4%) | **4,529.2s** | 5,132 MB | **555.7 MB / 37,624** |
 | `l_llama_v6_bal_025` | $5.00\times 10^{15}$ (`0.25×`) | 197.90M (`<0.5×`) | 6,396 | 1.6651 | 1.4766 | 1.3311 | 1.6797 | 2.5114 | 1.3269 | 0/5 (0/5) | 32.8% | 32.0% | 3,597.5 (6.2%) | 2,303.4s | 5,133 MB | **555.7 MB / 37,831** |
 
-- **Why `v6` beats `v5` so cleanly on Llama-3 `25M` even on raw web (`2.15×` vs `<1×` on Scale S `9M`):** On Scale S (`8.91M`), Stage 0 only had `0.6M` non-emb parameters, which saturated over `560M` tokens. Scaling to `24.98M` (`12.39M` non-emb) increases Stage-0 capacity while untied `lm_head` + `GQA` keeps output/attention projections clean — letting pure-algorithmic `l_llama_v6_raw_050` beat `l_llama_base_2023_100` in **both FLOPs (`0.50×`) and wall-clock (`4,529.2s` vs `5,442.1s`, `1.20×` faster)**.
+- **Why `v6` outperforms `v5` on Llama-3 `25M` on raw web (`2.15×` vs `<1×` on Scale S `9M`):** On Scale S (`8.91M`), Stage 0 only had `0.6M` non-emb parameters, which saturated over `531M–560M` tokens. Scaling to `24.98M` (`12.39M` non-emb) increases Stage-0 capacity while untied `lm_head` + `GQA` keeps output and attention projections separate—allowing `l_llama_v6_raw_050` to surpass `l_llama_base_2023_100` in mean5 bpb at `0.50×` FLOPs (`4,529.2s` vs `5,442.1s`, `1.20×` faster wall-clock; `1/5` NI).
 - **`LAWA` & `state_dict_match`:** `lawa_used == True` on all 5 `v6` runs; `state_dict_match == True` on all 6 runs.
 
 ---
@@ -111,7 +111,7 @@ From `results/kaggle_v6/chinchilla_33m/v6_kaggle_chinchilla_summary.json` (`2× 
 ## 7. Reproduction Artifacts
 
 - **Kaggle Results:** `results/kaggle_v6/mem_3b_7b/v6_kaggle_vram_probe.json`, `results/kaggle_v6/chinchilla_33m/v6_kaggle_chinchilla_summary.json`
-- **Kaggle Kernels:** `kaggle_jobs/kernel_v6_mem_3b_7b/run_mem_3b_7b.py`, `kaggle_jobs/kernel_v6_chinchilla_33m/run_chinchilla_33m.py`
+- **Kaggle Kernels:** `openfrugal/kaggle_scripts/run_mem_3b_7b.py`, `openfrugal/kaggle_scripts/run_chinchilla_33m.py`
 - **Unit & Regression Tests:** `tests/test_v6_universal_llama.py` (`42/42` total suite passing via `.\.venv\Scripts\python.exe -m pytest tests -v`)
 - **Config:** `configs/openfrugal_v6_llama_universal.json`
 - **Publication Figure:** `paper/figures/fig6_v6_kaggle_llama_7b.png` / `.pdf`
