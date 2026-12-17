@@ -14,6 +14,7 @@ import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.ticker import FixedFormatter, FixedLocator, NullFormatter
 import numpy as np
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -36,7 +37,7 @@ def _save_fig(fig: plt.Figure, stem: str) -> None:
 
 def make_fig1_multiscale() -> None:
     plt.rcParams.update({"font.size": 9.5, "axes.titlesize": 10.5, "axes.labelsize": 9.5})
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.2))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 4.3))
 
     # Panel A: Iso-Quality BF16 FLOP Savings across S, M, L, XL (v1 -> v2 -> v3 -> v4)
     def _mult(bref: str, names: list[str]) -> float:
@@ -83,7 +84,8 @@ def make_fig1_multiscale() -> None:
         mask = ~np.isnan(vals)
         ax1.bar(pos[mask], np.array(vals)[mask], width=w, label=lbl, color=col)
         for xi, vi in zip(pos[mask], np.array(vals)[mask]):
-            ax1.text(xi, vi + 0.25, f"{vi:.1f}x", ha="center", va="bottom", fontsize=7.2)
+            dy = 0.65 if (lbl.startswith("v4") and abs(vi - 13.4) < 0.5) else 0.25
+            ax1.text(xi, vi + dy, f"{vi:.1f}x", ha="center", va="bottom", fontsize=6.6)
 
     ax1.set_xticks(x)
     ax1.set_xticklabels(scales)
@@ -200,6 +202,9 @@ def make_fig3_chinchilla() -> None:
         rr = _load(nm)
         ax1.scatter([rr["cfg"]["flops"]], [rr["mean_5dom_bpb"]], s=55, color=col, label=f"{lbl}: {rr['mean_5dom_bpb']:.4f}")
     ax1.set_xscale("log")
+    ax1.xaxis.set_major_locator(FixedLocator([3.5e14, 7.0e14, 1.4e15, 2.8e15, 5.6e15]))
+    ax1.xaxis.set_major_formatter(FixedFormatter(["3.5e14", "7.0e14", "1.4e15", "2.8e15", "5.6e15"]))
+    ax1.xaxis.set_minor_formatter(NullFormatter())
     ax1.set_xlabel("Training FLOPs (log scale)")
     ax1.set_ylabel("5-Domain Mean BPB (lower = better)")
     ax1.set_title("(a) Scale S at Chinchilla 20.4D (F_C = 5.60e15 FLOPs)")
@@ -357,6 +362,9 @@ def make_fig5_v5_1b_and_chinchilla() -> None:
                 label=f"v1 Full 1x ({v1_100['mean_5dom_bpb']:.4f})")
     ax2.axhline(b100["mean_5dom_bpb"], color="#d62728", ls=":", lw=1.1)
     ax2.set_xscale("log")
+    ax2.xaxis.set_major_locator(FixedLocator([3.5e14, 7.0e14, 1.4e15, 2.8e15, 5.6e15]))
+    ax2.xaxis.set_major_formatter(FixedFormatter(["3.5e14", "7.0e14", "1.4e15", "2.8e15", "5.6e15"]))
+    ax2.xaxis.set_minor_formatter(NullFormatter())
     ax2.set_xlabel("Training FLOPs (log scale)")
     ax2.set_ylabel("5-Domain Mean BPB (lower = better)")
     ax2.set_title("(b) True Chinchilla 20.4D Scaling (v5 Beats Base & v4)")
@@ -428,6 +436,9 @@ def make_fig6_v6_kaggle_llama_7b() -> None:
     ax2.annotate("Both 0.50x beat Base\n(1.20x-1.21x faster wall)", xy=(1.0e16, 1.6089), xytext=(5.5e15, 1.579),
                  arrowprops=dict(arrowstyle="->", color="#1f77b4"), fontsize=7.6, color="#1f77b4")
     ax2.set_xscale("log")
+    ax2.xaxis.set_major_locator(FixedLocator([5.0e15, 1.0e16, 2.0e16]))
+    ax2.xaxis.set_major_formatter(FixedFormatter(["5.0e15", "1.0e16", "2.0e16"]))
+    ax2.xaxis.set_minor_formatter(NullFormatter())
     ax2.set_xlim(4.4e15, 2.3e16)
     ax2.set_ylim(1.560, 1.682)
     ax2.set_xlabel("Training FLOPs (log scale, F_C = 2.00e16)")

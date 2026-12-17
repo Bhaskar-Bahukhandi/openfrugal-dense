@@ -9,6 +9,8 @@
 \usepackage{hyperref}
 \usepackage{multirow}
 \usepackage{array}
+\usepackage{placeins}
+\hyphenation{Cautious-AdamW Polar-NorMuon Open-Frugal}
 
 \hypersetup{
     colorlinks=true,
@@ -45,7 +47,7 @@ Recent open-source pretraining stacks have advanced optimizer geometry via Muon 
 
 Pushing substantially beyond $2.5\times$ without inference overhead requires exploiting \emph{train-time-only structural asymmetry}. Progressive 2D growth---shrinking both width and depth early via function-preserving expansion \cite{samragh2024hypercloning}---cuts block FLOPs by $\approx 8\times$ during Stage~0 $(d/2, L/2)$. However, in Transformers with tied vocabulary embeddings of size $V$, the output projection $2dV$ only shrinks by $2\times$, causing full-vocabulary softmax to consume \textbf{78\% of all Stage-0 FLOPs} ($4.19\text{M}$ of $5.37\text{M}$ FLOPs/tok at $d=128, L=3, V=16{,}384$).
 
-To resolve both this compute bottleneck and the memory wall of commodity GPUs, we develop \textbf{OpenFrugal-Dense} across five verified generations plus a Chinchilla horizon study:
+To resolve both this compute bottleneck and the memory wall of commodity GPUs, we develop \textbf{OpenFrugal-Dense} across six verified generations plus a Chinchilla horizon study:
 \begin{enumerate}
     \item \textbf{2D Joint Growth with PolarNorMuon Transport (\texttt{v2}):} Exact function-preserving Walsh--Hadamard width doubling (\texttt{hadamard\_zero}) for weight-tied parameter-free RMSNorm networks, paired with optimizer momentum/second-moment state transport and stage-dynamic $\mu$P width-transfer learning rates, yielding $5.01\times$--$6.39\times$ BF16 FLOP savings ($2.1\times$--$2.2\times$ over \texttt{v1}).
     \item \textbf{3D Joint Growth via Unbiased Sampled Softmax (\texttt{v3}):} Jointly growing \emph{width $\times$ depth $\times$ output vocabulary} using an exact Horvitz--Thompson importance-sampled output head \cite{horvitz1952generalization,jean2015sampled} (\texttt{grad\_70}: $512+512 \to 1024+512 \to V$), cutting Stage-0 FLOPs/token below 12\% of full capacity and reaching $12.25\times$--$15.36\times$ ($>16\times$ self-curated) BF16 FLOP savings across $8.91\text{M}$--$33.55\text{M}$.
@@ -59,7 +61,7 @@ To resolve both this compute bottleneck and the memory wall of commodity GPUs, w
 \subsection{Drop-In Dense Architecture and Pretraining Baseline (\texttt{v1})}
 All models share a standard pre-norm GPT backbone with parameter-free RMSNorm \cite{zhang2019rmsnorm}, Rotary Position Embeddings (RoPE) \cite{su2024roformer}, causal self-attention, dense GELU MLP ($\mathbb{R}^d \to \mathbb{R}^{4d} \to \mathbb{R}^d$), and weight-tied token embedding/output projection $E \in \mathbb{R}^{V \times d}$. Every experiment enforces programmatic structural parity (\texttt{assert\_state\_dict\_parity}) with the reference dense configuration at export.
 
-Our \texttt{v1} baseline combines: (i) \textbf{PolarNorMuon} on 2D matrices---applying degree-5 Remez-optimal Polar Express orthogonalization \cite{amsel2026polarexpress} separately to $Q/K/V$ chunks (\texttt{split\_qkv}), Frobenius-preserving row-RMS normalization, and Cautious Weight Decay (CWD) \cite{liang2026cautious}; (ii) \textbf{CautiousAdamW} (\texttt{C-AdamW}) on tied embeddings; (iii) WSD learning-rate schedule (2\% warmup, 25\% linear cooldown) \cite{hu2024minicpm}; (iv) Sequence Length Warmup ($64 \to 512$ over first 25\% of FLOPs) \cite{li2022slw}; and (v) exact zero-exit depth stacking (\texttt{grow\_zero\_id}) \cite{chen2016net2net,du2024gstack}.
+Our \texttt{v1} baseline combines: (i) \textbf{\mbox{PolarNorMuon}} on 2D matrices---applying degree-5 Remez-optimal Polar Express orthogonalization \cite{amsel2026polarexpress} separately to $Q/K/V$ chunks (\texttt{split\_qkv}), Frobenius-preserving row-RMS normalization, and Cautious Weight Decay (CWD) \cite{liang2026cautious}; (ii) \textbf{\mbox{CautiousAdamW}} (\texttt{C-AdamW}) on tied embeddings; (iii) WSD learning-rate schedule (2\% warmup, 25\% linear cooldown) \cite{hu2024minicpm}; (iv) Sequence Length Warmup ($64 \to 512$ over first 25\% of FLOPs) \cite{li2022slw}; and (v) exact zero-exit depth stacking (\texttt{grow\_zero\_id}) \cite{chen2016net2net,du2024gstack}.
 
 \subsection{Exact 2D Width Expansion for Weight-Tied RMSNorm Transformers}
 In a parameter-free RMSNorm Transformer, normalization satisfies scale invariance $\operatorname{RMSNorm}(\alpha x) = \operatorname{sign}(\alpha)\operatorname{RMSNorm}(x)$ for $\alpha > 0$, but output logits $\ell(h) = E \operatorname{RMSNorm}(x_L)$ scale linearly with $\|E\|$. Let $W_{\mathrm{in}} \in \mathbb{R}^{r \times d}$ denote an input projection (\texttt{qkv}, \texttt{fc}), $W_{\mathrm{out}} \in \mathbb{R}^{d \times c}$ a residual-exit projection (\texttt{o}, \texttt{proj}), and $E \in \mathbb{R}^{V \times d}$ the tied embedding.
@@ -132,19 +134,20 @@ To break single-GPU memory walls without degrading convergence:
 \subsection{Multi-Scale Acceleration (\texttt{8.91M} to \texttt{125.83M}) with Zero Inference Overhead}
 \label{sec:v1}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.98\linewidth]{figures/fig1_multiscale_compute.pdf}
     \caption{\textbf{Multi-Scale Compute \& Wall-Clock Savings.} (a) Iso-quality BF16 FLOP multiplier over \texttt{baseline\_2023} progresses consistently from \texttt{v1} ($2.3\times$--$2.6\times$) through \texttt{v2} ($5.0\times$--$6.2\times$) to \texttt{v3}/\texttt{v4} ($12.9\times$--$17.0\times$). (b) Even accounting for Python kernel overhead on smaller Stage-0 matrices, \texttt{v4} achieves \textbf{6.64$\times$--11.61$\times$ measured BF16 wall-clock speedup} (\textbf{12.9$\times$--22.5$\times$ vs.\ FP32}) on an RTX 2050.}
     \label{fig:multiscale}
 \end{figure}
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \caption{Master Multi-Scale Benchmark (\texttt{baseline\_2023} $\to$ \texttt{v1} $\to$ \texttt{v2} $\to$ \texttt{v3} $\to$ \texttt{v4}). Every checkpoint passes exact \texttt{state\_dict\_match == True} with identical final inference VRAM and speed.}
 \label{tab:multiscale}
 \small
-\setlength{\tabcolsep}{4.5pt}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{llrrrrcccc}
 \toprule
 \textbf{Scale ($N_{\text{tot}}$, $F$)} & \textbf{Variant} & \textbf{mean5} & \textbf{BF16 FLOP} & \textbf{Wall} & \textbf{ARC} & \textbf{HS} & \textbf{LAM ppl} & \textbf{TOST} & \textbf{Inf VRAM} \\
@@ -176,25 +179,27 @@ To break single-GPU memory walls without degrading convergence:
 & \texttt{xl\_v4\_full\_100} & \textbf{1.8108} & --- & 845.9s & 32.6\% & \textbf{31.4\%} & 10,939 & 5/5 & 1196\,MB \\
 & \texttt{xl\_v4\_self\_100} & 1.8277 & --- & 834.3s & \textbf{33.2\%} & 30.4\% & \textbf{9,245} & 5/5 & 1196\,MB \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
-Table~\ref{tab:multiscale} and Figure~\ref{fig:multiscale} summarize results across four parameter scales ($8.91\text{M}$--$125.83\text{M}$). Moving from \texttt{v1} to \texttt{v2} doubles FLOP savings ($5.01\times$--$6.39\times$); adding Horvitz--Thompson sampled-vocab growth (\texttt{v3}) yields a second $2.1\times$--$2.7\times$ jump ($12.91\times$--$>16.0\times$); and \texttt{v4} matches or improves \texttt{v3} perplexity while slashing single-GPU training time and VRAM. At Scale~L, \texttt{l\_v4\_full\_0125} ($\tfrac{1}{8}\times$ FLOPs) achieves $2.1285$ bpb (beating \texttt{l\_base\_2023}'s $2.3971$) in \textbf{104.9\,s vs.\ 811.4\,s} (\textbf{7.73$\times$ BF16 wall-clock speedup}, \textbf{15.0$\times$} vs.\ FP32), while equal-FLOP \texttt{l\_v4\_full\_100} improves over \texttt{l\_v3\_full\_100} in quality ($1.7372$ vs.\ $1.7434$) and wall-clock (830.0\,s vs.\ 1203.3\,s, 31\% faster). At Scale~XL ($125.83\text{M}$), \texttt{xl\_v4\_full\_00625} beats \texttt{xl\_base\_2023} ($2.8826$ vs.\ $2.9017$) in \textbf{55.4\,s vs.\ 642.9\,s} (\textbf{11.61$\times$ BF16 wall-clock speedup}, \textbf{$\sim$22.5$\times$} vs.\ FP32), while full-budget \texttt{xl\_v4\_full\_100} reaches $1.8108$ bpb (472$\times$ lower LAMBADA perplexity, $1{,}222\text{MB}$ training VRAM vs.\ $3{,}062\text{MB}$ baseline) at identical $1{,}196\text{MB}$ inference VRAM and $0.106$--$0.107\text{MB/s}$ decoding throughput.
+Table~\ref{tab:multiscale} and Figure~\ref{fig:multiscale} summarize results across four parameter scales ($8.91\text{M}$--$125.83\text{M}$). Moving from \texttt{v1} to \texttt{v2} doubles FLOP savings ($5.01\times$--$6.39\times$); adding Horvitz--Thompson sampled-vocab growth (\texttt{v3}) yields a second $2.1\times$--$2.7\times$ jump ($12.91\times$ to $>16.0\times$); and \texttt{v4} matches or improves \texttt{v3} perplexity while slashing single-GPU training time and VRAM. At Scale~L, \texttt{l\_v4\_full\_0125} ($\tfrac{1}{8}\times$ FLOPs) achieves $2.1285$ bpb (beating \texttt{l\_base\_2023}'s $2.3971$) in \textbf{104.9\,s vs.\ 811.4\,s} (\textbf{7.73$\times$ BF16 wall-clock speedup}, \textbf{15.0$\times$} vs.\ FP32), while equal-FLOP \texttt{l\_v4\_full\_100} improves over \texttt{l\_v3\_full\_100} in quality ($1.7372$ vs.\ $1.7434$) and wall-clock (830.0\,s vs.\ 1203.3\,s, 31\% faster). At Scale~XL ($125.83\text{M}$), \texttt{xl\_v4\_full\_00625} beats \texttt{xl\_base\_2023} ($2.8826$ vs.\ $2.9017$) in \textbf{55.4\,s vs.\ 642.9\,s} (\textbf{11.61$\times$ BF16 wall-clock speedup}, \textbf{$\sim$22.5$\times$} vs.\ FP32), while full-budget \texttt{xl\_v4\_full\_100} reaches $1.8108$ bpb (472$\times$ lower LAMBADA perplexity, $1{,}222\text{MB}$ training VRAM vs.\ $3{,}062\text{MB}$ baseline) at identical $1{,}196\text{MB}$ inference VRAM and $0.106$--$0.107\text{MB/s}$ decoding throughput.
 
 \subsection{4.29\,GB Physical VRAM Ceiling Probe (\texttt{33.55M} to \texttt{650.12M})}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.98\linewidth]{figures/fig2_vram_ceiling.pdf}
     \caption{\textbf{Peak Training VRAM \& Latency on 4.29\,GB RTX 2050.} (a) Standard \texttt{base\_2023} and \texttt{v3\_stage2} spill into slow host-shared memory above $\approx 200\text{M}$--$300\text{M}$ and \texttt{base\_2023} hits hard OOM at $650.12\text{M}$. Both \texttt{v4\_pure\_gpu} ($3.78\text{GB}$) and \texttt{v4\_cpu\_offload} ($3.01\text{GB}$) remain strictly inside 4.29\,GB physical VRAM up to $650.12\text{M}$. (b) Avoiding host-memory paging makes \texttt{v4} up to $6.6\times$--$7.2\times$ faster per step than \texttt{v3} at $520\text{M}$--$650\text{M}$.}
     \label{fig:vram}
 \end{figure}
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \caption{Isolated CUDA peak VRAM (MB) and step latency (ms/step, \texttt{seq=512}, \texttt{micro\_tokens=1024}) from $33.55\text{M}$ to $650.12\text{M}$. Entries $>4{,}290\text{MB}$ spill into PCIe shared host memory under WDDM.}
 \label{tab:vram}
 \small
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{lcccc}
 \toprule
 \textbf{Model Size ($d, L, H$)} & \textbf{\texttt{base\_2023}} & \textbf{\texttt{v3\_stage2}} & \textbf{\texttt{v4\_pure\_gpu}} & \textbf{\texttt{v4\_cpu\_offload}} \\
@@ -206,26 +211,29 @@ Table~\ref{tab:multiscale} and Figure~\ref{fig:multiscale} summarize results acr
 520.09M (1024, 40, 16) & 10,352\,MB (6,403\,ms) & 7,175\,MB (24,796\,ms) & \textbf{2,935\,MB (3,751\,ms)} & 2,325\,MB (4,048\,ms) \\
 650.12M (1280, 32, 20) & \textbf{OOM} & 8,659\,MB (40,129\,ms) & 3,776\,MB (8,070\,ms) & \textbf{3,007\,MB (5,586\,ms)} \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 Table~\ref{tab:vram} and Figure~\ref{fig:vram} quantify peak memory scaling. While pure-PyTorch \texttt{v4} incurs a $\sim 3\times$ step-time overhead on small models that already fit comfortably in VRAM ($\le 126\text{M}$), above $268\text{M}$ baseline FP32 AdamW spills over 4.29\,GB, flipping \texttt{v4} to become both $3.53\times$ more memory-frugal and $1.7\times$--$7.2\times$ faster per dense step.
 
+\FloatBarrier
 \subsection{True Single-Epoch Chinchilla 20.4$D$ Horizon Study}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.98\linewidth]{figures/fig3_chinchilla_horizon.pdf}
     \caption{\textbf{Scale~S at True Chinchilla 20.4$D$ ($F_C = 5.60\times 10^{15}$ FLOPs).} (a) \texttt{v4} (\texttt{grad\_70}) beats \texttt{ch\_v1\_full\_100} across all budgets ($1.44\times$ FLOP savings, stable over 34,170 steps). (b) Per-domain $\Delta$ BPB vs.\ \texttt{ch\_base\_2023\_100}: aggressive \texttt{anneal\_mix} boosts \texttt{edu}/\texttt{code} and ARC-Easy ($36.8\%$ vs.\ $34.0\%$) but penalizes \texttt{web} ($+0.086$) and \texttt{stories} ($+0.094$), explaining horizon compression vs.\ \texttt{raw\_web\_200m}.}
     \label{fig:chinchilla}
 \end{figure}
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \caption{Chinchilla 20.4$D$ ($F_C=5.60\times 10^{15}$ FLOPs) and 10.2$D$ shootout ($2.80\times 10^{15}$) on Scale~S ($8.91\text{M}$ / $4.72\text{M}$ non-emb) using 210M+ fresh disjoint shards.}
 \label{tab:chinchilla}
 \small
 \setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{llrrrrrrrrr}
 \toprule
 \textbf{Run} & \textbf{Tokens} & \textbf{Steps} & \textbf{mean5} & \textbf{web} & \textbf{edu} & \textbf{code} & \textbf{sto} & \textbf{ARC} & \textbf{LAM ppl} & \textbf{Time (s)} \\
@@ -243,7 +251,8 @@ Table~\ref{tab:vram} and Figure~\ref{fig:vram} quantify peak memory scaling. Whi
 \texttt{ch\_v4\_win\_025} ($0.25\times$) & 139.97M & 8,543 & 1.7777 & 1.6242 & 1.4266 & 2.5597 & 1.4759 & 34.6\% & 6,895 & 2,075.4 \\
 \texttt{ch\_v4\_win\_025\_s1} (seed 1) & 139.97M & 8,543 & 1.7790 & 1.6259 & 1.4300 & 2.5597 & 1.4805 & --- & --- & 1,779.2 \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 Table~\ref{tab:chinchilla} and Figure~\ref{fig:chinchilla} reveal three findings masked by shorter $1.3D$ runs:
@@ -253,9 +262,10 @@ Table~\ref{tab:chinchilla} and Figure~\ref{fig:chinchilla} reveal three findings
     \item \textbf{Stage-0 Saturation:} When $N_{\text{nonemb}} = 4.72\text{M}$ is trained to $20.4D$, Stage~0 has only $\approx 0.6\text{M}$ non-embedding parameters, saturating capacity before $560\text{M}$ tokens and compressing net FLOP savings relative to under-trained $1.3D$ ($14.16\times \to 1.44\times$ vs.\ \texttt{v1}, $<1\times$ vs.\ \texttt{raw\_web\_200m}).
 \end{enumerate}
 
+\FloatBarrier
 \subsection{Ablations, Negative Results, and Kernel Trade-Offs}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.98\linewidth]{figures/fig4_ablations_ratchet.pdf}
     \caption{\textbf{Ablations \& Honest Negative Results on Scale~S ($F_S = 3.50\times 10^{14}$).} (a) Ratchet progression from \texttt{2023 Base} ($2.6795$) down to \texttt{v4 BF16-SR} ($1.8583$), showing that disabling stochastic rounding (\texttt{No-SR}) regresses $+0.0097$ bpb. (b) Nine candidate methods rejected after exact FLOP accounting.}
@@ -268,22 +278,24 @@ Figure~\ref{fig:ablations} records both our positive ablations and hypotheses th
     \item \textbf{Rejected Candidate Mechanisms:} Under strict FLOP accounting (counting routers, proxies, and auxiliary heads), small-vocab \texttt{SuperBPE} ($+0.0525$ bpb, $+2.35\%$ typo sensitivity) \cite{liu2025superbpe}, online \texttt{RHO-LOSS} ($+0.2517$ bpb) \cite{mindermann2022rholoss}, 4-stage $d/4$ growth ($+0.0427$ bpb), \texttt{mod\_block} ($+0.2054$ bpb) \cite{raposo2024mod}, \texttt{latent\_jepa} ($+0.0209$ bpb), \texttt{goldilocks} weighting ($+0.0138$ bpb), and stacking \texttt{fast\_mtp} \cite{gloeckle2024mtp} ($+0.0151$) or \texttt{mod\_mlp} ($+0.0092$) onto \texttt{grad\_70} all regressed relative to pure \texttt{grad\_70}. Replacing early \texttt{grad\_70} with \texttt{early\_40}/\texttt{early\_25} at $10.2D$ also regressed ($+0.0137$/$+0.0171$).
 \end{itemize}
 
+\FloatBarrier
 \subsection{OpenFrugal-Dense v5: 1.044B Inside 4.29\,GB VRAM \& Winning Chinchilla 20.4$D$}
 \label{sec:v5}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.98\linewidth]{figures/fig5_v5_1b_and_chinchilla.pdf}
     \caption{\textbf{OpenFrugal-Dense v5 Breakthrough.} (a) Hook-based fused backward stepping and hybrid 4-bit subspace-preserving \texttt{PolarNorMuon} fit a \textbf{1.044B-parameter} Transformer strictly under 4.29\,GB physical VRAM (\textbf{3.73\,GB} pure GPU, \textbf{3.12\,GB} with offload, 5.00\,GB host RSS), whereas \texttt{v4} spills past 4.29\,GB in both modes. (b) At true Chinchilla $20.4D$ ($F_C = 5.60\times 10^{15}$), \texttt{ch\_v5\_win\_100} reaches \textbf{1.6787} mean5 bpb, cleanly beating \texttt{ch\_base\_2023\_100} ($1.6912$), \texttt{ch\_v4\_win\_100} ($1.6976$), and \texttt{ch\_v1\_full\_100} ($1.7180$).}
     \label{fig:v5}
 \end{figure}
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \caption{\texttt{OpenFrugal-Dense v5} 1.044B Memory Probe (\texttt{seq=512, micro\_tokens=1024}) and True Chinchilla 20.4$D$ ($F_C = 5.60\times 10^{15}$) Results.}
 \label{tab:v5_chinchilla_1b}
 \small
-\setlength{\tabcolsep}{4.2pt}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{llrrrrrrr}
 \toprule
 \multicolumn{9}{l}{\emph{Panel A: Peak GPU VRAM, Host RSS, and Step Latency at 1.044B Parameters ($1{,}044.38\text{M}$ total)}} \\
@@ -303,7 +315,8 @@ Figure~\ref{fig:ablations} records both our positive ablations and hypotheses th
 \texttt{ch\_v5\_win\_100} & Balanced ($17{,}052$ st) & \textbf{1.6787} & 1.5295 & 1.3664 & 2.4128 & 1.3658 & 36.6 / \textbf{35.0} & 3,721.7 \\
 \texttt{ch\_v5\_raw\_100} & Raw Web ($17{,}055$ st) & 1.6989 & 1.5116 & 1.4117 & 2.4718 & 1.3437 & 32.8 / 33.4 & 2,723.5 \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \texttt{OpenFrugal-Dense v5} resolves both the 1B-parameter GPU memory wall and the Chinchilla $20.4D$ domain-shift penalty without introducing any inference-time parameters or architecture changes (\texttt{state\_dict\_match == True}):
@@ -312,6 +325,7 @@ Figure~\ref{fig:ablations} records both our positive ablations and hypotheses th
     \item \textbf{Balanced Chinchilla $20.4D$ Win:} Mixing 50\% \texttt{raw\_web\_200m} into both main training and WSD cooldown (\texttt{anneal\_mix\_prob=0.50}), applying 2D-only \texttt{MuonMix} ($\alpha=1.0, \beta_3=0.999$) \cite{pagliardini2024ademamix}, CPU-only 3-domain \texttt{LAWA} averaging \cite{kaddour2022lawa}, and Stage-0/1 $32\text{k}$ batching cuts \texttt{v4}'s web and stories domain-shift penalties by 56\%--59\% ($1.5806 \to 1.5295$ web, $1.4181 \to 1.3658$ stories). As a result, \texttt{ch\_v5\_win\_100} (\textbf{1.6787}) beats \texttt{ch\_base\_2023\_100} ($1.6912$, $1.23\times$ iso-FLOP savings), \texttt{ch\_v4\_win\_100} ($1.6976$), and \texttt{ch\_v1\_full\_100} ($1.7180$, $1.91\times$ savings over \texttt{v1}), achieving the highest \texttt{HellaSwag} score across all Scale~S runs (\textbf{35.0\%} vs.\ 33.0\% base) and \textbf{36.6\%} ARC-Easy. On identical unfiltered \texttt{raw\_web\_200m}, \texttt{ch\_v5\_raw\_025} cuts $0.25\times$ wall-clock by $3.48\times$ ($1,662.9$\,s vs.\ $5,787.4$\,s, $1.7712$ vs.\ $1.7941$), while at $1.00\times$ Stage-0 ($0.6\text{M}$ non-emb) saturation leaves \texttt{ch\_v5\_raw\_100} at $1.6989$ ($+0.0077$ behind base, $1/5$ TOST vs.\ $2/5$ for \texttt{ch\_v5\_win\_100}).
 \end{itemize}
 
+\FloatBarrier
 \subsection{OpenFrugal-Dense v6: Universal Llama-3/Qwen Expansion and Kaggle T4 Validation}
 \label{sec:v6}
 
@@ -333,19 +347,20 @@ Because $\gamma'$ duplicates $\gamma$ identically across both halves of $\mathbb
 
 Empirically, unit tests verify $< 5\times 10^{-4}$ FP32 logit identity across all three expansion modes (\texttt{hadamard\_zero}, \texttt{subspace\_zero}, \texttt{hyperclone\_antisym}), and all 10 live Kaggle growth transitions record exact \texttt{0.0000} bpb validation drift (e.g., $1.5095 \to 1.5095$ and $1.4655 \to 1.4655$). Running FP16 mixed precision on Turing GPUs (\texttt{Tesla T4}, \texttt{sm\_75}) also uncovered a subtle multi-optimizer \texttt{GradScaler} pitfall: when a single overflow produces \texttt{NaN} in \texttt{CautiousAdamW} embeddings, \texttt{clip\_grad\_norm\_} propagates \texttt{nan} to \texttt{PolarNorMuon}'s gradients even though \texttt{PolarNorMuon}'s own \texttt{found\_inf} flag is zero. Guarding all optimizer steps on \texttt{torch.isfinite(grad\_norm)} prevents weight poisoning and passes regression testing.
 
-\begin{figure}[t]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.98\linewidth]{figures/fig6_v6_kaggle_llama_7b.pdf}
     \caption{\textbf{Kaggle T4 Universal Llama-3/Qwen Validation (\texttt{OpenFrugal-Dense v6}).} (a) Peak training VRAM from $0.46\text{B}$ to $3.46\text{B}$ actual parameters on 16\,GB \texttt{Tesla T4}: \texttt{base\_2023} OOMs at $0.89\text{B}$ and \texttt{v4} OOMs at $3.46\text{B}$, whereas \texttt{v6/v5} fused backward trains \textbf{3.46B parameters} in \textbf{10.18\,GB} with offload (\textbf{12.46\,GB} 4-bit pure GPU) and \textbf{1.10B} in \textbf{4.08\,GB}. (b) Llama-3/Qwen 24.98M Chinchilla $20D$ scaling ($2\times$ T4, $F_C = 2.00\times 10^{16}$): \texttt{v6 Balanced} reaches \textbf{2.52$\times$} and pure-algorithmic \texttt{v6 Raw Web} reaches \textbf{2.15$\times$} iso-FLOP savings (\textbf{5/5 TOST}), with both $0.50\times$ runs beating the $1.00\times$ baseline in both FLOPs and wall-clock ($1.20\times$--$1.21\times$ faster).}
     \label{fig:v6}
 \end{figure}
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \caption{\texttt{OpenFrugal-Dense v6} Kaggle \texttt{Tesla T4} Universal Llama-3/Qwen Verification (\texttt{GQA + SwiGLU + Learned RMSNorm + Untied lm\_head}).}
 \label{tab:v6_kaggle}
 \small
 \setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{llrrrrrrr}
 \toprule
 \multicolumn{9}{l}{\emph{Panel A: 16\,GB T4 Memory Scaling (Actual Params, FP16 Fused Modes vs.\ Base)}} \\
@@ -366,11 +381,13 @@ Empirically, unit tests verify $< 5\times 10^{-4}$ FP32 logit identity across al
 \texttt{l\_llama\_v6\_raw\_050} & 395.82M & 12,792 & \textbf{1.6237} & 1.4321 / 1.3339 / 2.4102 & 1/5 & 33.4 / 33.2 & 2,147.0 & \textbf{4,529.2s} \\
 \texttt{l\_llama\_v6\_bal\_025} & 197.90M & 6,396 & 1.6651 & 1.4766 / 1.3311 / 2.5114 & 0/5 & 32.8 / 32.0 & 3,597.5 & 2,303.4s \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 Table~\ref{tab:v6_kaggle} and Figure~\ref{fig:v6} demonstrate two advances beyond Scale~S \texttt{v5}: (i) on 16\,GB T4, \texttt{v5}/\texttt{v6} fused backward extends the trainable Llama-3/Qwen ceiling from $0.46\text{B}$ (\texttt{base\_2023}) and $2.77\text{B}$ (\texttt{v4}) to \textbf{3.46B actual parameters} (leaving $>5\text{GB}$ headroom at \textbf{10,183\,MB} offload), with live 25-step convergence verified at $1.10\text{B}$ ($10.8024 \to 0.0023$ in $4{,}076\text{MB}$ VRAM) and Linux \texttt{torch.compile} yielding \textbf{1.80$\times$} speedup; (ii) doubling Stage-0 non-embedding capacity at $24.98\text{M}$ ($12.39\text{M}$ non-emb) eliminates Scale~S's early bottleneck, enabling \textbf{2.52$\times$} balanced and \textbf{2.15$\times$} pure-algorithmic raw-web iso-FLOP savings (\texttt{1.5862} bpb, \textbf{5/5 TOST} $p \le 0.0234$, LAMBADA $1{,}843.2 \to 1{,}553.7$), while both $0.50\times$ runs beat \texttt{base\_2023} in both FLOPs and wall-clock ($1.20\times$--$1.21\times$ faster) at identical $555.7\text{MB}$ inference VRAM ($37{,}768$--$37{,}882$ vs.\ $37{,}764\text{ tok/s}$).
 
+\FloatBarrier
 \section{Limitations and Future Work}
 \begin{enumerate}
     \item \textbf{Scale Boundary ($8.91\text{M}$--$125.83\text{M}$ trained, $3.46\text{B}$ memory-probed):} While \texttt{v2}--\texttt{v6} scale cleanly up to $125.83\text{M}$ under-trained, $3.46\text{B}$ Llama-3/Qwen VRAM-probed inside 16\,GB T4 (hitting OOM at the $5.91\text{B}$ jump, $14.30\text{ GiB}$ GPU / $23.96\text{ GB}$ RSS), and Chinchilla $20D$ at $8.91\text{M}$ and $24.98\text{M}$, full $20D+$ convergence validation at $1\text{B}$--$7\text{B}$ with $128\text{k}$--$256\text{k}$ vocabularies \cite{deepseek2024v3} remains future cluster work.
@@ -378,6 +395,7 @@ Table~\ref{tab:v6_kaggle} and Figure~\ref{fig:v6} demonstrate two advances beyon
     \item \textbf{Pure-PyTorch Kernel Latency \& Distributed Growth:} Without custom fused Triton/CUDA kernels, per-layer fused stepping takes $87.8\text{s/step}$ at $3.46\text{B}$ on a single T4, and uncompiled equal-FLOP $24.98\text{M}$ \texttt{3D-Grow} takes $9{,}009\text{s}$ vs.\ $5{,}442\text{s}$ (reversing to $1.20\times$--$1.21\times$ wall-clock speedups at iso-loss $0.50\times$ $F_C$, and $7.7\times$--$11.6\times$ at $33.55\text{M}$--$125.83\text{M}$). Integrating \texttt{v6} width/depth transitions with distributed \texttt{FSDP}/\texttt{DiLoCo} \cite{douillard2024diloco} resharding remains open engineering.
 \end{enumerate}
 
+\FloatBarrier
 \section{Conclusion}
 \textbf{OpenFrugal-Dense} (\texttt{v1}--\texttt{v6}) demonstrates that combining exact Walsh--Hadamard 2D width-depth growth (extended universally to Llama-3/Qwen GQA, SwiGLU, learned RMSNorm, and untied output heads), Horvitz--Thompson unbiased output-vocabulary growth (\texttt{3D-Grow}), IEEE-754 BF16 stochastic rounding, \texttt{float32}-scale 8-bit/hybrid 4-bit optimizer states, hook-based fused backward stepping, and 2D \texttt{MuonMix}/\texttt{LAWA} delivers $13\times$--$17\times$ BF16 FLOP reduction ($6.6\times$--$11.6\times$ wall-clock speedup) in under-trained regimes, expands single-GPU capacity to \textbf{1.044B inside 4.29\,GB} and \textbf{3.46B Llama-3/Qwen inside 16\,GB}, and achieves \textbf{2.52$\times$} balanced / \textbf{2.15$\times$} pure-algorithmic raw-web FLOP savings (\textbf{5/5 TOST}) on Llama-3/Qwen Chinchilla $20D$---all with \textbf{0\% extra final inference memory or latency}.
 
