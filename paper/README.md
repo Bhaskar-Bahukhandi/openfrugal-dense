@@ -1,6 +1,10 @@
 # OpenFrugal-Dense Paper (`paper/`)
 
-This directory contains the publication-ready arXiv LaTeX manuscript, bibliography, and figure regeneration scripts for **`OpenFrugal-Dense v1–v6`** (through Universal Llama-3/Qwen expansion and Kaggle Tesla T4 `3.46B` VRAM + `24.98M` Chinchilla `20D` verification).
+[![DOI](https://img.shields.io/badge/DOI-10.6084%2Fm9.figshare.35360122-blue)](https://doi.org/10.6084/m9.figshare.35360122)
+
+**Published Preprint (Permanent DOI):** https://doi.org/10.6084/m9.figshare.35360122
+
+This directory contains the publication-ready LaTeX manuscript, bibliography, and figure regeneration scripts for **`OpenFrugal-Dense v1–v6`** (through Universal Llama-3/Qwen expansion and Kaggle Tesla T4 `3.46B` VRAM + `24.98M` Chinchilla `20D` verification).
 
 ## Contents
 - `openfrugal_paper.tex`: Full arXiv-formatted LaTeX manuscript (theorems, proofs, experimental tables across `8.91M–125.83M`, `650.12M–1.044B` RTX 2050 VRAM probes, Chinchilla `20.4D` horizon study, and `OpenFrugal-Dense v6` Universal Llama-3/Qwen Kaggle `0.46B–3.46B` VRAM & `24.98M` Chinchilla `20D` results, plus honest negative results and limitations).

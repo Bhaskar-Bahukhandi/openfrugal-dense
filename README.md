@@ -1,9 +1,29 @@
 # Cutting LLM Pretraining Cost: `OpenFrugal-Dense v1` -> `v2` -> `v3 (3D-Grow)` -> `v4 (VRAM-Frugal)` -> `v5 (1B VRAM & Chinchilla 20.4D)` -> `v6 (Universal Llama-3/Qwen & Kaggle T4)`
 
-*Updated 2026-12-17. Combines theoretical cost-stack analysis (`01–08`), **`OpenFrugal-Dense v1`** (`09–10`), **`OpenFrugal-Dense v2`** (2D Growth, [11_OPENFRUGAL_V2_GROW2D.md](11_OPENFRUGAL_V2_GROW2D.md)), **`OpenFrugal-Dense v3 (3D-Grow)`** ([12_OPENFRUGAL_V3_3DGROW.md](12_OPENFRUGAL_V3_3DGROW.md)), **`OpenFrugal-Dense v4 (VRAM-Frugal + Fast 3D-Grow)`** ([13_OPENFRUGAL_V4_VRAM_FRUGAL.md](13_OPENFRUGAL_V4_VRAM_FRUGAL.md)), the **Chinchilla `20.4D` Horizon Study** ([14_CHINCHILLA_HORIZON_STUDY.md](14_CHINCHILLA_HORIZON_STUDY.md)), **`OpenFrugal-Dense v5`** ([15_OPENFRUGAL_V5_CHINCHILLA_AND_1B_VRAM.md](15_OPENFRUGAL_V5_CHINCHILLA_AND_1B_VRAM.md)), **`OpenFrugal-Dense v6`** ([16_OPENFRUGAL_V6_UNIVERSAL_LLAMA_KAGGLE.md](16_OPENFRUGAL_V6_UNIVERSAL_LLAMA_KAGGLE.md)), and the **publication-ready arXiv LaTeX manuscript** ([paper/openfrugal_paper.tex](paper/openfrugal_paper.tex)) verified across **179 runs** (`173` local + `6` Kaggle, `failures=0`, `42/42` unit/integration tests passing, **0% extra final inference memory**, `state_dict_match == True`) on real `FineWeb` text across **4 model scales** (`8.91M`–`125.83M`) plus `24.98M` Llama-3/Qwen Chinchilla `20D` (`2× T4`) and VRAM probes up to **`1.044B` (`<4.29 GB`)** and **`3.46B` (`<16 GB T4`)**.*
+[![DOI](https://img.shields.io/badge/DOI-10.6084%2Fm9.figshare.35360122-blue)](https://doi.org/10.6084/m9.figshare.35360122) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) [![Hugging Face](https://img.shields.io/badge/HuggingFace-Dataset-yellow)](https://huggingface.co/datasets/BHASKARBAHUKHANDI/openfrugal-dense) [![Kaggle](https://img.shields.io/badge/Kaggle-Dataset-20BEFF)](https://www.kaggle.com/datasets/bhaskarbahukhandi/openfrugal-dense-v6)
 
-## arXiv Manuscript & Publication Figures ([paper/](paper/README.md))
-- **Manuscript & Bibliography:** [paper/openfrugal_paper.tex](paper/openfrugal_paper.tex), [paper/references.bib](paper/references.bib), [paper/README.md](paper/README.md) (Overleaf & `pdflatex`/`tectonic` ready).
+*Updated 2026-12-17. Combines theoretical cost-stack analysis (`01–08`), **`OpenFrugal-Dense v1`** (`09–10`), **`OpenFrugal-Dense v2`** (2D Growth, [11_OPENFRUGAL_V2_GROW2D.md](11_OPENFRUGAL_V2_GROW2D.md)), **`OpenFrugal-Dense v3 (3D-Grow)`** ([12_OPENFRUGAL_V3_3DGROW.md](12_OPENFRUGAL_V3_3DGROW.md)), **`OpenFrugal-Dense v4 (VRAM-Frugal + Fast 3D-Grow)`** ([13_OPENFRUGAL_V4_VRAM_FRUGAL.md](13_OPENFRUGAL_V4_VRAM_FRUGAL.md)), the **Chinchilla `20.4D` Horizon Study** ([14_CHINCHILLA_HORIZON_STUDY.md](14_CHINCHILLA_HORIZON_STUDY.md)), **`OpenFrugal-Dense v5`** ([15_OPENFRUGAL_V5_CHINCHILLA_AND_1B_VRAM.md](15_OPENFRUGAL_V5_CHINCHILLA_AND_1B_VRAM.md)), **`OpenFrugal-Dense v6`** ([16_OPENFRUGAL_V6_UNIVERSAL_LLAMA_KAGGLE.md](16_OPENFRUGAL_V6_UNIVERSAL_LLAMA_KAGGLE.md)), and the **published preprint** ([DOI: 10.6084/m9.figshare.35360122](https://doi.org/10.6084/m9.figshare.35360122) / [paper/openfrugal_paper.tex](paper/openfrugal_paper.tex)) verified across **179 runs** (`173` local + `6` Kaggle, `failures=0`, `42/42` unit/integration tests passing, **0% extra final inference memory**, `state_dict_match == True`) on real `FineWeb` text across **4 model scales** (`8.91M`–`125.83M`) plus `24.98M` Llama-3/Qwen Chinchilla `20D` (`2× T4`) and VRAM probes up to **`1.044B` (`<4.29 GB`)** and **`3.46B` (`<16 GB T4`)**.*
+
+## Published Preprint & Public Releases
+- **Preprint (Permanent DOI, Figshare):** https://doi.org/10.6084/m9.figshare.35360122
+- **Code, Tests & LaTeX Source (GitHub):** https://github.com/Bhaskar-Bahukhandi/openfrugal-dense
+- **Verified Results & Winning Checkpoint (Hugging Face):** https://huggingface.co/datasets/BHASKARBAHUKHANDI/openfrugal-dense
+- **Public Reproduction Bundle (Kaggle):** https://www.kaggle.com/datasets/bhaskarbahukhandi/openfrugal-dense-v6
+
+### Citation (BibTeX)
+```bibtex
+@misc{bahukhandi2026openfrugal,
+  title={OpenFrugal-Dense: Zero-Inference-Overhead Pretraining Acceleration and Single-GPU 1B--3.5B Training via 3D Growth, Subspace 4-Bit Optimizer Transport, and Universal Llama-3/Qwen Expansion},
+  author={Bahukhandi, Bhaskar},
+  year={2026},
+  publisher={Figshare},
+  doi={10.6084/m9.figshare.35360122},
+  url={https://doi.org/10.6084/m9.figshare.35360122}
+}
+```
+
+## Manuscript & Publication Figures ([paper/](paper/README.md))
+- **Preprint PDF (Figshare DOI) & LaTeX Source:** https://doi.org/10.6084/m9.figshare.35360122, [paper/openfrugal_paper.tex](paper/openfrugal_paper.tex), [paper/references.bib](paper/references.bib), [paper/README.md](paper/README.md) (Overleaf & `pdflatex`/`tectonic` ready).
 - **Vector PDF + 300-DPI PNG Figures:** [paper/make_figures.py](paper/make_figures.py) -> [fig1_multiscale_compute.png](paper/figures/fig1_multiscale_compute.png), [fig2_vram_ceiling.png](paper/figures/fig2_vram_ceiling.png), [fig3_chinchilla_horizon.png](paper/figures/fig3_chinchilla_horizon.png), [fig4_ablations_ratchet.png](paper/figures/fig4_ablations_ratchet.png), [fig5_v5_1b_and_chinchilla.png](paper/figures/fig5_v5_1b_and_chinchilla.png), [fig6_v6_kaggle_llama_7b.png](paper/figures/fig6_v6_kaggle_llama_7b.png).
 - **Static LaTeX Validator:** `.\.venv\Scripts\python.exe paper/check_latex.py` (checks balanced braces/environments, BibTeX keys, `\ref`/`\label` links, and figure files).
 
