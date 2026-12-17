@@ -1,0 +1,54 @@
+[{"stream_name":"stdout","time":14.666329524,"data":"Kaggle GPUs=2 | GPU0=Tesla T4 cap=(7, 5) | precision=fp16\n"}
+,{"stream_name":"stdout","time":51.566288068,"data":"  [raw_web_200m] 25.01M tokens (36.2s)\n"}
+,{"stream_name":"stdout","time":84.246651441,"data":"  [raw_web_200m] 50.40M tokens (68.9s)\n"}
+,{"stream_name":"stdout","time":116.992067076,"data":"  [raw_web_200m] 75.26M tokens (101.6s)\n"}
+,{"stream_name":"stdout","time":149.496928819,"data":"  [raw_web_200m] 100.10M tokens (134.1s)\n"}
+,{"stream_name":"stdout","time":182.311389894,"data":"  [raw_web_200m] 125.26M tokens (167.0s)\n"}
+,{"stream_name":"stdout","time":215.347954806,"data":"  [raw_web_200m] 150.69M tokens (200.0s)\n"}
+,{"stream_name":"stdout","time":248.133117371,"data":"  [raw_web_200m] 175.34M tokens (232.8s)\n"}
+,{"stream_name":"stdout","time":281.081250159,"data":"  [raw_web_200m] 200.42M tokens (265.7s)\n"}
+,{"stream_name":"stdout","time":293.772096101,"data":"[std_bpe_16k/raw_web_200m] 210.40M tokens in 278.4s\n"}
+,{"stream_name":"stdout","time":331.119628668,"data":"  [edu_mix_200m] 25.84M tokens (59.9% edu, anneal=2.46M, 37.3s)\n"}
+,{"stream_name":"stdout","time":364.604986412,"data":"  [edu_mix_200m] 50.18M tokens (59.9% edu, anneal=4.45M, 70.8s)\n"}
+,{"stream_name":"stdout","time":399.370909064,"data":"  [edu_mix_200m] 75.87M tokens (60.3% edu, anneal=6.70M, 105.6s)\n"}
+,{"stream_name":"stdout","time":433.540660042,"data":"  [edu_mix_200m] 100.94M tokens (60.0% edu, anneal=8.77M, 139.8s)\n"}
+,{"stream_name":"stdout","time":466.212563582,"data":"  [edu_mix_200m] 125.10M tokens (59.8% edu, anneal=10.95M, 172.4s)\n"}
+,{"stream_name":"stdout","time":500.548522562,"data":"  [edu_mix_200m] 150.40M tokens (60.1% edu, anneal=13.30M, 206.8s)\n"}
+,{"stream_name":"stdout","time":534.484250342,"data":"  [edu_mix_200m] 175.46M tokens (60.1% edu, anneal=15.30M, 240.7s)\n"}
+,{"stream_name":"stdout","time":568.990553305,"data":"  [edu_mix_200m] 200.72M tokens (60.1% edu, anneal=17.67M, 275.2s)\n"}
+,{"stream_name":"stdout","time":582.411487835,"data":"[std_bpe_16k/edu_mix_200m] 210.73M tokens (60.2% edu) in 288.6s\n"}
+,{"stream_name":"stdout","time":616.187657548,"data":"  [anneal_mix_50m] 30.05M tokens (33.8s)\n"}
+,{"stream_name":"stdout","time":659.364376606,"data":"  [anneal_mix_50m] 45.07M tokens (77.0s)\n"}
+,{"stream_name":"stdout","time":688.2374898,"data":"[std_bpe_16k/anneal_mix_50m] 55.03M tokens in 105.8s\n"}
+,{"stream_name":"stdout","time":688.23770533,"data":"Verified Chinchilla 200M shards: {'raw_web_200m': 210395507, 'edu_mix_200m': 210727907, 'anneal_mix_50m': 55027390}\n"}
+,{"stream_name":"stdout","time":690.913345658,"data":"[l_llama_base_2023_100] cached val_web=1.4138 val_edu=1.3181\n"}
+,{"stream_name":"stdout","time":4705.404569546,"data":"[l_llama_v6_bal_100] grow2d stage=1 web=1.5095-\u003e1.5095 frac=0.40 step=16138\n"}
+,{"stream_name":"stdout","time":4722.069646277,"data":"[l_llama_v6_raw_100] grow2d stage=1 web=1.5102-\u003e1.5102 frac=0.40 step=16140\n"}
+,{"stream_name":"stdout","time":8034.371498967,"data":"[l_llama_v6_bal_100] grow2d stage=2 web=1.4655-\u003e1.4655 frac=0.70 step=22730\n"}
+,{"stream_name":"stdout","time":8068.816871602,"data":"[l_llama_v6_raw_100] grow2d stage=2 web=1.4651-\u003e1.4651 frac=0.70 step=22733\n"}
+,{"stream_name":"stdout","time":9754.423653266,"data":"[l_llama_v6_bal_100] web=1.4143 edu=1.2609 mean5=1.5724 | 25580 steps | train=9008.7s | vram=5129MB | params=24.98M\n"}
+,{"stream_name":"stdout","time":9789.686803162,"data":"[l_llama_v6_raw_100] web=1.4029 edu=1.3037 mean5=1.5862 | 25583 steps | train=9043.9s | vram=5129MB | params=24.98M\n"}
+,{"stream_name":"stdout","time":11761.455896012,"data":"[l_llama_v6_bal_050] grow2d stage=1 web=1.5307-\u003e1.5307 frac=0.40 step=8070\n"}
+,{"stream_name":"stdout","time":11806.691685288,"data":"[l_llama_v6_raw_050] grow2d stage=1 web=1.5328-\u003e1.5328 frac=0.40 step=8070\n"}
+,{"stream_name":"stdout","time":13432.782414876,"data":"[l_llama_v6_bal_050] grow2d stage=2 web=1.4872-\u003e1.4872 frac=0.70 step=11366\n"}
+,{"stream_name":"stdout","time":13487.200478818,"data":"[l_llama_v6_raw_050] grow2d stage=2 web=1.4887-\u003e1.4887 frac=0.70 step=11367\n"}
+,{"stream_name":"stdout","time":14312.061640666,"data":"[l_llama_v6_bal_050] web=1.4433 edu=1.2916 mean5=1.6089 | 12791 steps | train=4510.2s | vram=5133MB | params=24.98M\n"}
+,{"stream_name":"stdout","time":14366.568370387,"data":"[l_llama_v6_raw_050] web=1.4321 edu=1.3339 mean5=1.6237 | 12792 steps | train=4529.2s | vram=5132MB | params=24.98M\n"}
+,{"stream_name":"stdout","time":15333.356651701,"data":"[l_llama_v6_bal_025] grow2d stage=1 web=1.5543-\u003e1.5543 frac=0.40 step=4035\n"}
+,{"stream_name":"stdout","time":16188.650545243,"data":"[l_llama_v6_bal_025] grow2d stage=2 web=1.5166-\u003e1.5166 frac=0.70 step=5683\n"}
+,{"stream_name":"stdout","time":16664.474267134,"data":"[l_llama_v6_bal_025] web=1.4766 edu=1.3311 mean5=1.6651 | 6396 steps | train=2303.4s | vram=5133MB | params=24.98M\n"}
+,{"stream_name":"stdout","time":16665.440008731,"data":"All 6 Llama-3 Chinchilla 20D runs finished in 266.3 min!\n"}
+,{"stream_name":"stdout","time":16931.832233376,"data":"MULT_BAL: (2.5236112239387, '2.52x') | MULT_RAW: (2.154056973311339, '\u003e2.0x (extrap ~2.2x)')\n"}
+,{"stream_name":"stdout","time":16931.832475564,"data":"  l_llama_base_2023_100    mean5=1.6278 ARC=35.4% HS=33.2% LAM=1843.2 TOST=ref\n"}
+,{"stream_name":"stdout","time":16931.832506162,"data":"  l_llama_v6_bal_100       mean5=1.5724 ARC=35.0% HS=35.0% LAM=1808.7 TOST=4/5\n"}
+,{"stream_name":"stdout","time":16931.832512046,"data":"  l_llama_v6_raw_100       mean5=1.5862 ARC=34.8% HS=32.8% LAM=1553.7 TOST=5/5\n"}
+,{"stream_name":"stdout","time":16931.832516736,"data":"  l_llama_v6_bal_050       mean5=1.6089 ARC=35.2% HS=32.2% LAM=2438.2 TOST=2/5\n"}
+,{"stream_name":"stdout","time":16931.832521423,"data":"  l_llama_v6_raw_050       mean5=1.6237 ARC=33.4% HS=33.2% LAM=2147.0 TOST=1/5\n"}
+,{"stream_name":"stdout","time":16931.832526387,"data":"  l_llama_v6_bal_025       mean5=1.6651 ARC=32.8% HS=32.0% LAM=3597.5 TOST=0/5\n"}
+,{"stream_name":"stderr","time":16935.100388941,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":16935.100431473,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":16935.335687485,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":16935.335713329,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":16936.125508834,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":16937.107687326,"data":"[NbConvertApp] Writing 327547 bytes to __results__.html\n"}
+]

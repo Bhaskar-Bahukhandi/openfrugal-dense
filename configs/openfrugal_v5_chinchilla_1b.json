@@ -1,0 +1,93 @@
+{
+  "recipe": "openfrugal_v5_chinchilla_1b",
+  "description": "OpenFrugal-Dense v5: Zero-inference-overhead Chinchilla 20.4D recipe (Balanced 50/50 Mix+Cooldown + grad_70 3D-Grow + 2D-Only MuonMix + 3-domain CPU LAWA + Stage-0/1 32k Batching) and Dual Memory-Tier 1.044B Engine (Hybrid 4-bit-Muon-GRASP / 8-bit Fused Backward under 4.29 GB physical VRAM, state_dict_match == True)",
+  "corpus_tracks": {
+    "track_a_raw_algo": {
+      "corpus": "raw_web_200m",
+      "mix_corpus": "",
+      "mix_corpus_prob": 0.0,
+      "anneal_corpus": "",
+      "anneal_mix_prob": 1.0
+    },
+    "track_b_balanced_curated": {
+      "corpus": "edu_mix_200m",
+      "mix_corpus": "raw_web_200m",
+      "mix_corpus_prob": 0.50,
+      "anneal_corpus": "anneal_mix_50m",
+      "anneal_mix_prob": 0.50
+    }
+  },
+  "memory_tiers": {
+    "tier_compute_chinchilla_small": {
+      "note": "Highest convergence quality & speed when <200M fits VRAM cleanly",
+      "opt_state_bits": 32,
+      "fused_backward": false,
+      "opt_cpu_offload": false,
+      "batched_orth": true
+    },
+    "tier_1b_8bit_fused_offload": {
+      "note": "Fits 1.044B at 3,115 MB GPU VRAM (5,001 MB Host RSS, 10.34 s/step) with ZERO 4-bit quantization loss",
+      "opt_state_bits": 8,
+      "fused_backward": true,
+      "opt_cpu_offload": true,
+      "batched_orth": false
+    },
+    "tier_1b_4bit_grasp_pure_gpu": {
+      "note": "Fits 1.044B 100% on-GPU in 3,730 MB VRAM (5,003 MB Host RSS, 10.80 s/step) via 4-bit-Muon-GRASP + 8-bit C-AdamW",
+      "opt_state_bits": 4,
+      "fused_backward": true,
+      "opt_cpu_offload": false,
+      "batched_orth": false
+    }
+  },
+  "tokenizer": "std_bpe_16k",
+  "batch_tokens": 16384,
+  "stage01_batch_tokens": 32768,
+  "stage01_batch_end_frac": 0.70,
+  "micro_tokens": 4096,
+  "lr": 0.001,
+  "muon_lr": 0.02,
+  "muon_wd": 0.05,
+  "opt_type": "polar",
+  "use_cautious_adam": true,
+  "normuon": true,
+  "cwd": true,
+  "split_qkv": true,
+  "ns_steps": 5,
+  "ademamix_alpha": 1.0,
+  "ademamix_beta3": 0.999,
+  "ademamix_t_alpha": 500,
+  "ademamix_2d_only": true,
+  "use_lawa": true,
+  "lawa_start_frac": 0.70,
+  "lawa_every_steps": 20,
+  "lawa_eval_domains": ["web", "edu", "code"],
+  "schedule": "wsd",
+  "warmup_frac": 0.02,
+  "cooldown_frac": 0.25,
+  "slw": true,
+  "slw_frac": 0.25,
+  "slw_min": 64,
+  "grow2d_mode": "hadamard_zero",
+  "grow2d_transport": true,
+  "grow2d_dynamic_lr": true,
+  "grow2d_rewarm_frac": 0.02,
+  "v3_head_mode": "grad_70",
+  "bf16_weights": true,
+  "bf16_sr": true,
+  "use_chunked_ce": true,
+  "ce_chunk_size": 1024,
+  "grad_ckpt_min_params": 50000000,
+  "model_1b_verified_vram": {
+    "vocab": 16384,
+    "d": 1536,
+    "n_layer": 36,
+    "n_head": 24,
+    "seq": 512,
+    "mlp_type": "gelu",
+    "use_qk_norm": false,
+    "use_grad_ckpt": true,
+    "params_total": 1044381696,
+    "params_nonemb": 1019215872
+  }
+}

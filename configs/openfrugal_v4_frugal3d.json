@@ -1,0 +1,68 @@
+{
+  "recipe": "openfrugal_v4_frugal3d",
+  "description": "OpenFrugal-Dense v4 (VRAM-Frugal + Fast 3D-Grow): BF16 weights + exact IEEE-754 Stochastic Rounding + blockwise 8-bit FP32-scale (block_size=128) PolarNorMuon/C-AdamW + Exact Chunked Cross-Entropy + Stage-Adaptive Gradient Checkpointing (>=50M) + Fast Ring-Buffer Sampled Head + Batched Orthogonalization (0% extra final inference memory, state_dict_match == True)",
+  "corpus_tracks": {
+    "track_a_self": {
+      "corpus": "self_curated_web",
+      "anneal_corpus": ""
+    },
+    "track_b_full": {
+      "corpus": "edu_mix",
+      "anneal_corpus": "anneal_mix"
+    }
+  },
+  "tokenizer": "std_bpe_16k",
+  "lr": 0.001,
+  "muon_lr": 0.02,
+  "opt_type": "polar",
+  "use_cautious_adam": true,
+  "normuon": true,
+  "cwd": true,
+  "split_qkv": true,
+  "ns_steps": 5,
+  "batched_orth": true,
+  "schedule": "wsd",
+  "warmup_frac": 0.02,
+  "cooldown_frac": 0.25,
+  "slw": true,
+  "slw_frac": 0.25,
+  "slw_min": 64,
+  "grow_zero_id": false,
+  "grow2d_mode": "hadamard_zero",
+  "grow2d_transport": true,
+  "grow2d_dynamic_lr": true,
+  "grow2d_rewarm_frac": 0.02,
+  "v3_head_mode": "grad_70",
+  "grad_70_head_schedule": [
+    {"until_frac": 0.40, "k_head": 512, "k_neg": 512},
+    {"until_frac": 0.70, "k_head": 1024, "k_neg": 512},
+    {"until_frac": 1.00, "k_head": 0, "k_neg": 0, "note": "exact full vocab V=16384"}
+  ],
+  "depth_first_3stage_fracs": [0.40, 0.70, 1.00],
+  "scale_stages_example_scale_xl": [
+    {"until_frac": 0.40, "d": 384, "n_layer": 8, "n_head": 6},
+    {"until_frac": 0.70, "d": 384, "n_layer": 16, "n_head": 6},
+    {"until_frac": 1.00, "d": 768, "n_layer": 16, "n_head": 12}
+  ],
+  "precision": "bf16",
+  "bf16_weights": true,
+  "bf16_sr": true,
+  "opt_state_8bit": true,
+  "opt_state_block_size": 128,
+  "opt_state_scale_dtype": "float32",
+  "opt_cpu_offload": false,
+  "opt_cpu_offload_note": "Set true on >650M models or ultra-tight VRAM",
+  "use_chunked_ce": true,
+  "ce_chunk_size": 1024,
+  "grad_ckpt_min_params": 50000000,
+  "model": {
+    "vocab": 16384,
+    "d": 768,
+    "n_layer": 16,
+    "n_head": 12,
+    "seq": 512,
+    "mlp_type": "gelu",
+    "use_qk_norm": false,
+    "use_grad_ckpt": false
+  }
+}

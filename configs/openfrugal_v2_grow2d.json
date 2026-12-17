@@ -1,0 +1,50 @@
+{
+  "recipe": "openfrugal_v2_grow2d",
+  "description": "OpenFrugal-Dense v2: 2D Joint Function-Preserving Width+Depth Growth (hadamard_zero) with PolarNorMuon + C-AdamW Momentum Transport & Dynamic Width-Transfer LR + GELU strict drop-in (0% extra final VRAM)",
+  "corpus_tracks": {
+    "track_a_self": {
+      "corpus": "self_curated_web",
+      "anneal_corpus": ""
+    },
+    "track_b_full": {
+      "corpus": "edu_mix",
+      "anneal_corpus": "anneal_mix"
+    }
+  },
+  "tokenizer": "std_bpe_16k",
+  "lr": 0.001,
+  "muon_lr": 0.02,
+  "opt_type": "polar",
+  "use_cautious_adam": true,
+  "normuon": true,
+  "cwd": true,
+  "split_qkv": true,
+  "ns_steps": 5,
+  "schedule": "wsd",
+  "warmup_frac": 0.02,
+  "cooldown_frac": 0.25,
+  "slw": true,
+  "slw_frac": 0.25,
+  "slw_min": 64,
+  "grow_zero_id": false,
+  "grow2d_mode": "hadamard_zero",
+  "grow2d_transport": true,
+  "grow2d_dynamic_lr": true,
+  "grow2d_rewarm_frac": 0.02,
+  "depth_first_3stage_fracs": [0.40, 0.70, 1.00],
+  "scale_stages_example_scale_l": [
+    {"until_frac": 0.40, "d": 256, "n_layer": 4, "n_head": 4},
+    {"until_frac": 0.70, "d": 256, "n_layer": 8, "n_head": 4},
+    {"until_frac": 1.00, "d": 512, "n_layer": 8, "n_head": 8}
+  ],
+  "precision": "bf16",
+  "model": {
+    "vocab": 16384,
+    "d": 512,
+    "n_layer": 8,
+    "n_head": 8,
+    "seq": 512,
+    "mlp_type": "gelu",
+    "use_qk_norm": false
+  }
+}

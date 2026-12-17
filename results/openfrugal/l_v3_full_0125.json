@@ -1,0 +1,177 @@
+{
+  "cfg": {
+    "name": "l_v3_full_0125",
+    "corpus": "edu_mix",
+    "anneal_corpus": "anneal_mix",
+    "tokenizer": "std_bpe_16k",
+    "seed": 0,
+    "flops": 250000000000000.0,
+    "batch_tokens": 16384,
+    "micro_tokens": 1024,
+    "lr": 0.0005,
+    "muon_lr": 0.014142135623730952,
+    "muon_wd": 0.05,
+    "adam_wd": 0.1,
+    "opt_type": "polar",
+    "use_cautious_adam": true,
+    "normuon": true,
+    "cwd": true,
+    "split_qkv": true,
+    "ns_steps": 5,
+    "schedule": "wsd",
+    "warmup_frac": 0.02,
+    "cooldown_frac": 0.25,
+    "slw": true,
+    "slw_frac": 0.25,
+    "slw_min": 64,
+    "grow_zero_id": false,
+    "grow_frac": 0.3,
+    "grow2d_mode": "hadamard_zero",
+    "grow2d_stages_json": "[{\"until_frac\": 0.4, \"d\": 256, \"n_layer\": 4, \"n_head\": 4}, {\"until_frac\": 0.7, \"d\": 256, \"n_layer\": 8, \"n_head\": 4}, {\"until_frac\": 1.0, \"d\": 512, \"n_layer\": 8, \"n_head\": 8}]",
+    "grow2d_transport": true,
+    "grow2d_dynamic_lr": true,
+    "grow2d_sym_noise": 0.05,
+    "grow2d_rewarm_frac": 0.02,
+    "v3_mod_type": "",
+    "v3_mod_cap": 0.5,
+    "v3_mod_anneal_start": 0.72,
+    "v3_mod_anneal_end": 0.85,
+    "v3_fast_mtp": false,
+    "v3_mtp_weight": 0.15,
+    "v3_latent_jepa": false,
+    "v3_jepa_weight": 0.08,
+    "v3_goldilocks": false,
+    "v3_head_mode": "grad_70",
+    "rholoss": false,
+    "rho_ref_frac": 0.02,
+    "z_loss_coeff": 0.0,
+    "precision": "bf16",
+    "eval_every_flops": 25000000000000.0,
+    "save_ckpt": false,
+    "model": {
+      "vocab": 16384,
+      "d": 512,
+      "n_layer": 8,
+      "n_head": 8,
+      "seq": 512,
+      "mlp_type": "gelu",
+      "use_qk_norm": false,
+      "use_grad_ckpt": false
+    }
+  },
+  "curve": [
+    [
+      0.0,
+      3.0517578125e-05,
+      3.4151832698081037,
+      3.4822406970889226
+    ],
+    [
+      25171234652160.0,
+      21.71513843536377,
+      2.2113167639624733,
+      2.254475483411727
+    ],
+    [
+      50321606836224.0,
+      42.118696451187134,
+      2.068903985668991,
+      2.071455341073317
+    ],
+    [
+      75291263238144.0,
+      61.216331481933594,
+      1.9990049753781713,
+      1.984624362370984
+    ],
+    [
+      100257270595584.0,
+      79.9542338848114,
+      1.9442050203660208,
+      1.9087341647680394
+    ],
+    [
+      125312541130752.0,
+      97.93183708190918,
+      1.918017303103119,
+      1.8683855274623482
+    ],
+    [
+      150370881896448.0,
+      115.97538709640503,
+      1.8904982418439185,
+      1.8283657280907026
+    ],
+    [
+      175430782943232.0,
+      134.00348019599915,
+      1.8659085375989788,
+      1.7956584937038393
+    ],
+    [
+      202218493968384.0,
+      140.87973833084106,
+      1.857743132233801,
+      1.7862090663625965
+    ],
+    [
+      225179389132800.0,
+      146.77882480621338,
+      1.8539385056279374,
+      1.7766924642734465
+    ],
+    [
+      251967100157952.0,
+      153.64267897605896,
+      1.8675019754797157,
+      1.7263512293046297
+    ]
+  ],
+  "val_bpb": {
+    "web": 1.8675019754797157,
+    "edu": 1.7263512293046297,
+    "wiki": 2.1361842460743534,
+    "code": 3.218949845949397,
+    "stories": 1.7397998083032948
+  },
+  "val_p90": {
+    "web": 2.1629470093691725,
+    "edu": 2.0996278063690923,
+    "wiki": 2.33853682106953,
+    "code": 3.7354036671351913,
+    "stories": 1.8485423612394793
+  },
+  "mean_5dom_bpb": 2.137757421022278,
+  "steps": 362,
+  "used_flops": 251967100157952.0,
+  "tokens_seen": 5931008,
+  "train_seconds": 153.64267897605896,
+  "total_seconds": 185.81145906448364,
+  "peak_vram_mb": 1558.304768,
+  "params_nonemb": 25165824,
+  "params_total": 33554432,
+  "state_dict_match": true,
+  "proxy_flops_frac": 0.0,
+  "grow_before_bpb": null,
+  "grow_after_bpb": null,
+  "grow_events": [
+    {
+      "stage": 1,
+      "frac": 0.401029082382336,
+      "d": 256,
+      "n_layer": 8,
+      "n_head": 4,
+      "web_before": 1.9442050203660208,
+      "web_after": 1.9442050203660208
+    },
+    {
+      "stage": 2,
+      "frac": 0.701723131772928,
+      "d": 512,
+      "n_layer": 8,
+      "n_head": 8,
+      "web_before": 1.865922898443903,
+      "web_after": 1.8659085375989788
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "recipe": "openfrugal_diloco_spot",
+  "description": "Preemptible spot-cluster DiLoCo profile using openfrugal.optim.DiLoCoWrapper over H=200 inner steps (500x lower inter-node bandwidth)",
+  "base_recipe": "configs/openfrugal_v1_full.json",
+  "diloco": {
+    "inner_steps_H": 200,
+    "outer_optimizer": "Nesterov",
+    "outer_lr": 0.7,
+    "outer_momentum": 0.9,
+    "num_workers": 4,
+    "async_fault_tolerant": true
+  },
+  "expected_dollar_multiplier_vs_ondemand_ib": "1.5x-3.0x (compute procurement only; does not change FLOPs)"
+}

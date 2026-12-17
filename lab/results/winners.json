@@ -1,0 +1,12 @@
+{
+  "winners": [
+    "muon",
+    "slw"
+  ],
+  "stack_str": "muon,slw",
+  "best_stack_str": "muon,slw",
+  "best_stack_bpb": 1.1759668588638306,
+  "s100_seed0_bpb": 1.1759668588638306,
+  "s100_seed1_bpb": 1.182873010635376,
+  "iso_mult_full": 2.196248374839921
+}

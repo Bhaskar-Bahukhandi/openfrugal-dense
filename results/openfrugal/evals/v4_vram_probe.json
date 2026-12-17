@@ -1,0 +1,231 @@
+{
+  "configs": [
+    {
+      "label": "33.55M",
+      "d": 512,
+      "n_layer": 8,
+      "n_head": 8,
+      "params_total": 33554432,
+      "params_nonemb": 25165824
+    },
+    {
+      "label": "125.83M",
+      "d": 768,
+      "n_layer": 16,
+      "n_head": 12,
+      "params_total": 125829120,
+      "params_nonemb": 113246208
+    },
+    {
+      "label": "268.44M",
+      "d": 1024,
+      "n_layer": 20,
+      "n_head": 16,
+      "params_total": 268435456,
+      "params_nonemb": 251658240
+    },
+    {
+      "label": "369.10M",
+      "d": 1024,
+      "n_layer": 28,
+      "n_head": 16,
+      "params_total": 369098752,
+      "params_nonemb": 352321536
+    },
+    {
+      "label": "520.09M",
+      "d": 1024,
+      "n_layer": 40,
+      "n_head": 16,
+      "params_total": 520093696,
+      "params_nonemb": 503316480
+    },
+    {
+      "label": "650.12M",
+      "d": 1280,
+      "n_layer": 32,
+      "n_head": 20,
+      "params_total": 650117120,
+      "params_nonemb": 629145600
+    }
+  ],
+  "rows": {
+    "33.55M": {
+      "base_2023": {
+        "status": "ok",
+        "params_total": 33554432,
+        "params_nonemb": 25165824,
+        "peak_vram_mb": 868.767232,
+        "ms_per_step": 81.7636489868164
+      },
+      "v3_stage2": {
+        "status": "ok",
+        "params_total": 33554432,
+        "params_nonemb": 25165824,
+        "peak_vram_mb": 769.168896,
+        "ms_per_step": 153.29265594482422
+      },
+      "v4_pure_gpu": {
+        "status": "ok",
+        "params_total": 33554432,
+        "params_nonemb": 25165824,
+        "peak_vram_mb": 631.858688,
+        "ms_per_step": 247.4198341369629
+      },
+      "v4_cpu_offload": {
+        "status": "ok",
+        "params_total": 33554432,
+        "params_nonemb": 25165824,
+        "peak_vram_mb": 588.604928,
+        "ms_per_step": 294.9510097503662
+      }
+    },
+    "125.83M": {
+      "base_2023": {
+        "status": "ok",
+        "params_total": 125829120,
+        "params_nonemb": 113246208,
+        "peak_vram_mb": 2542.761472,
+        "ms_per_step": 267.7371025085449
+      },
+      "v3_stage2": {
+        "status": "ok",
+        "params_total": 125829120,
+        "params_nonemb": 113246208,
+        "peak_vram_mb": 2071.868928,
+        "ms_per_step": 637.110424041748
+      },
+      "v4_pure_gpu": {
+        "status": "ok",
+        "params_total": 125829120,
+        "params_nonemb": 113246208,
+        "peak_vram_mb": 1192.617472,
+        "ms_per_step": 877.3337841033936
+      },
+      "v4_cpu_offload": {
+        "status": "ok",
+        "params_total": 125829120,
+        "params_nonemb": 113246208,
+        "peak_vram_mb": 1033.364992,
+        "ms_per_step": 1015.0776863098145
+      }
+    },
+    "268.44M": {
+      "base_2023": {
+        "status": "ok",
+        "params_total": 268435456,
+        "params_nonemb": 251658240,
+        "peak_vram_mb": 5318.714368,
+        "ms_per_step": 2739.3301486968994
+      },
+      "v3_stage2": {
+        "status": "ok",
+        "params_total": 268435456,
+        "params_nonemb": 251658240,
+        "peak_vram_mb": 3817.293312,
+        "ms_per_step": 2357.802677154541
+      },
+      "v4_pure_gpu": {
+        "status": "ok",
+        "params_total": 268435456,
+        "params_nonemb": 251658240,
+        "peak_vram_mb": 1863.607808,
+        "ms_per_step": 1914.8386001586914
+      },
+      "v4_cpu_offload": {
+        "status": "ok",
+        "params_total": 268435456,
+        "params_nonemb": 251658240,
+        "peak_vram_mb": 1561.355776,
+        "ms_per_step": 2096.127986907959
+      }
+    },
+    "369.10M": {
+      "base_2023": {
+        "status": "ok",
+        "params_total": 369098752,
+        "params_nonemb": 352321536,
+        "peak_vram_mb": 7331.980288,
+        "ms_per_step": 3880.8732986450195
+      },
+      "v3_stage2": {
+        "status": "ok",
+        "params_total": 369098752,
+        "params_nonemb": 352321536,
+        "peak_vram_mb": 5160.36352,
+        "ms_per_step": 6999.885606765747
+      },
+      "v4_pure_gpu": {
+        "status": "ok",
+        "params_total": 369098752,
+        "params_nonemb": 352321536,
+        "peak_vram_mb": 2175.345664,
+        "ms_per_step": 2637.7514839172363
+      },
+      "v4_cpu_offload": {
+        "status": "ok",
+        "params_total": 369098752,
+        "params_nonemb": 352321536,
+        "peak_vram_mb": 1762.97728,
+        "ms_per_step": 2879.6727657318115
+      }
+    },
+    "520.09M": {
+      "base_2023": {
+        "status": "ok",
+        "params_total": 520093696,
+        "params_nonemb": 503316480,
+        "peak_vram_mb": 10351.879168,
+        "ms_per_step": 6402.502202987671
+      },
+      "v3_stage2": {
+        "status": "ok",
+        "params_total": 520093696,
+        "params_nonemb": 503316480,
+        "peak_vram_mb": 7174.968832,
+        "ms_per_step": 24795.992755889893
+      },
+      "v4_pure_gpu": {
+        "status": "ok",
+        "params_total": 520093696,
+        "params_nonemb": 503316480,
+        "peak_vram_mb": 2935.481344,
+        "ms_per_step": 3750.4672527313232
+      },
+      "v4_cpu_offload": {
+        "status": "ok",
+        "params_total": 520093696,
+        "params_nonemb": 503316480,
+        "peak_vram_mb": 2325.472256,
+        "ms_per_step": 4048.022174835205
+      }
+    },
+    "650.12M": {
+      "base_2023": {
+        "status": "oom",
+        "error": "CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 4.00 GiB of which 0 bytes is free. Process 7648 has 17179869184.00 GiB memory in use. Process 16836 h"
+      },
+      "v3_stage2": {
+        "status": "ok",
+        "params_total": 650117120,
+        "params_nonemb": 629145600,
+        "peak_vram_mb": 8659.285504,
+        "ms_per_step": 40128.90343666077
+      },
+      "v4_pure_gpu": {
+        "status": "ok",
+        "params_total": 650117120,
+        "params_nonemb": 629145600,
+        "peak_vram_mb": 3775.722496,
+        "ms_per_step": 8070.3508377075195
+      },
+      "v4_cpu_offload": {
+        "status": "ok",
+        "params_total": 650117120,
+        "params_nonemb": 629145600,
+        "peak_vram_mb": 3007.209472,
+        "ms_per_step": 5586.260557174683
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "qualifying": [
+    {
+      "name": "f1_normuon_cwd",
+      "method": "muon,slw,normuon,cwd,split_qkv",
+      "delta_vs_v1": 0.017256855964660645,
+      "final_bpb": 1.15871000289917
+    }
+  ],
+  "champ_str": "muon,slw,normuon,cwd,split_qkv",
+  "best_champ_str": "muon,slw,normuon,cwd,split_qkv",
+  "best_champ_bpb": 1.158584713935852,
+  "f2_champ_seed0_bpb": 1.158584713935852,
+  "f2_champ_seed1_bpb": 1.163280725479126,
+  "iso_mult_vs_adamw": 2.323782848072772,
+  "iso_desc_vs_adamw": "2.32x",
+  "iso_mult_vs_v1": 1.0669436848323914,
+  "iso_desc_vs_v1": "1.07x"
+}

@@ -1,0 +1,13 @@
+{
+  "best_mlp": "relu2",
+  "best_opt": "polar",
+  "use_cautious_adam": true,
+  "use_grow_zero_id": true,
+  "best_tok": "std_bpe_16k",
+  "superbpe_typo_rel": 0.023456491667373774,
+  "superbpe_indent_rel": 0.00932656457799898,
+  "use_rho_self": false,
+  "baseline_s0_mean5": 2.67948592709076,
+  "final_mlp": "gelu",
+  "final_use_qk_norm": false
+}

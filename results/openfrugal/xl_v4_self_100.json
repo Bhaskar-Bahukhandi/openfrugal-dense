@@ -1,0 +1,184 @@
+{
+  "cfg": {
+    "name": "xl_v4_self_100",
+    "corpus": "self_curated_web",
+    "anneal_corpus": "",
+    "tokenizer": "std_bpe_16k",
+    "seed": 0,
+    "flops": 3000000000000000.0,
+    "batch_tokens": 16384,
+    "micro_tokens": 2048,
+    "lr": 0.0003333333333333333,
+    "muon_lr": 0.011547005383792514,
+    "muon_wd": 0.05,
+    "adam_wd": 0.1,
+    "opt_type": "polar",
+    "use_cautious_adam": true,
+    "normuon": true,
+    "cwd": true,
+    "split_qkv": true,
+    "ns_steps": 5,
+    "schedule": "wsd",
+    "warmup_frac": 0.02,
+    "cooldown_frac": 0.25,
+    "slw": true,
+    "slw_frac": 0.25,
+    "slw_min": 64,
+    "grow_zero_id": false,
+    "grow_frac": 0.3,
+    "grow2d_mode": "hadamard_zero",
+    "grow2d_stages_json": "[{\"until_frac\": 0.4, \"d\": 384, \"n_layer\": 8, \"n_head\": 6}, {\"until_frac\": 0.7, \"d\": 384, \"n_layer\": 16, \"n_head\": 6}, {\"until_frac\": 1.0, \"d\": 768, \"n_layer\": 16, \"n_head\": 12}]",
+    "grow2d_transport": true,
+    "grow2d_dynamic_lr": true,
+    "grow2d_sym_noise": 0.05,
+    "grow2d_rewarm_frac": 0.02,
+    "v3_mod_type": "",
+    "v3_mod_cap": 0.5,
+    "v3_mod_anneal_start": 0.72,
+    "v3_mod_anneal_end": 0.85,
+    "v3_fast_mtp": false,
+    "v3_mtp_weight": 0.15,
+    "v3_latent_jepa": false,
+    "v3_jepa_weight": 0.08,
+    "v3_goldilocks": false,
+    "v3_head_mode": "grad_70",
+    "rholoss": false,
+    "rho_ref_frac": 0.02,
+    "z_loss_coeff": 0.0,
+    "precision": "bf16",
+    "bf16_weights": true,
+    "bf16_sr": true,
+    "opt_state_8bit": true,
+    "opt_cpu_offload": false,
+    "use_chunked_ce": true,
+    "ce_chunk_size": 1024,
+    "grad_ckpt_min_params": 50000000,
+    "eval_every_flops": 300000000000000.0,
+    "save_ckpt": true,
+    "model": {
+      "vocab": 16384,
+      "d": 768,
+      "n_layer": 16,
+      "n_head": 12,
+      "seq": 512,
+      "mlp_type": "gelu",
+      "use_qk_norm": false,
+      "use_grad_ckpt": false
+    }
+  },
+  "curve": [
+    [
+      0.0,
+      4.00543212890625e-05,
+      3.459542693836615,
+      3.52530003513471
+    ],
+    [
+      300751653961728.0,
+      90.39483332633972,
+      1.9770243805240035,
+      2.0068219476186075
+    ],
+    [
+      600950930669568.0,
+      179.93387651443481,
+      1.8313207950089403,
+      1.7988038618996611
+    ],
+    [
+      901516068126720.0,
+      268.87250781059265,
+      1.7457536645113962,
+      1.697651852319036
+    ],
+    [
+      1200335855026176.0,
+      357.26877641677856,
+      1.7025825062725168,
+      1.6247263405324592
+    ],
+    [
+      1500006536183808.0,
+      440.8733642101288,
+      1.6841758538431224,
+      1.6054750290395499
+    ],
+    [
+      1803124356415488.0,
+      525.5054392814636,
+      1.66704626394366,
+      1.5873103860199844
+    ],
+    [
+      2102766424031232.0,
+      610.9291167259216,
+      1.6561699041808462,
+      1.5823925710894253
+    ],
+    [
+      2406012589965312.0,
+      685.3548853397369,
+      1.6436058578704535,
+      1.5633374372786681
+    ],
+    [
+      2709258755899392.0,
+      759.8644597530365,
+      1.6320525415183156,
+      1.5509243826785069
+    ],
+    [
+      3012504921833472.0,
+      834.3281042575836,
+      1.632365662939786,
+      1.504681215383207
+    ]
+  ],
+  "val_bpb": {
+    "web": 1.632365662939786,
+    "edu": 1.504681215383207,
+    "wiki": 1.8213538171133365,
+    "code": 2.6837843761255584,
+    "stories": 1.4966455328811108
+  },
+  "val_p90": {
+    "web": 1.9164473492680982,
+    "edu": 1.8494550351492693,
+    "wiki": 2.000032457971,
+    "code": 3.194651179491088,
+    "stories": 1.5872919409630208
+  },
+  "mean_5dom_bpb": 1.8277661208885998,
+  "steps": 1025,
+  "used_flops": 3012504921833472.0,
+  "tokens_seen": 16793600,
+  "train_seconds": 834.3281042575836,
+  "total_seconds": 918.6504290103912,
+  "peak_vram_mb": 1222.146048,
+  "params_nonemb": 113246208,
+  "params_total": 125829120,
+  "state_dict_match": true,
+  "proxy_flops_frac": 0.0,
+  "grow_before_bpb": null,
+  "grow_after_bpb": null,
+  "grow_events": [
+    {
+      "stage": 1,
+      "frac": 0.400111951675392,
+      "d": 384,
+      "n_layer": 16,
+      "n_head": 6,
+      "web_before": 1.7025825062725168,
+      "web_after": 1.7025825062725168
+    },
+    {
+      "stage": 2,
+      "frac": 0.700922141343744,
+      "d": 768,
+      "n_layer": 16,
+      "n_head": 12,
+      "web_before": 1.6561805161977499,
+      "web_after": 1.6561699041808462
+    }
+  ]
+}

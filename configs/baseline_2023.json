@@ -1,0 +1,26 @@
+{
+  "recipe": "baseline_2023",
+  "description": "Standard 2023 dense pretraining baseline (Llama-2-like BF16, GELU, no QK-Norm, AdamW + Cosine, unfiltered FineWeb, Standard BPE 16K)",
+  "corpus": "raw_web",
+  "anneal_corpus": "",
+  "tokenizer": "std_bpe_16k",
+  "lr": 0.001,
+  "opt_type": "adamw",
+  "use_cautious_adam": false,
+  "schedule": "cosine",
+  "warmup_frac": 0.02,
+  "cooldown_frac": 0.25,
+  "slw": false,
+  "grow_zero_id": false,
+  "rholoss": false,
+  "precision": "bf16",
+  "model": {
+    "vocab": 16384,
+    "d": 256,
+    "n_layer": 6,
+    "n_head": 4,
+    "seq": 512,
+    "mlp_type": "gelu",
+    "use_qk_norm": false
+  }
+}

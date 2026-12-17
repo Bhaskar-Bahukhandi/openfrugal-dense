@@ -1,0 +1,177 @@
+{
+  "cfg": {
+    "name": "s_v3_full_0125",
+    "corpus": "edu_mix",
+    "anneal_corpus": "anneal_mix",
+    "tokenizer": "std_bpe_16k",
+    "seed": 0,
+    "flops": 43750000000000.0,
+    "batch_tokens": 16384,
+    "micro_tokens": 2048,
+    "lr": 0.001,
+    "muon_lr": 0.02,
+    "muon_wd": 0.05,
+    "adam_wd": 0.1,
+    "opt_type": "polar",
+    "use_cautious_adam": true,
+    "normuon": true,
+    "cwd": true,
+    "split_qkv": true,
+    "ns_steps": 5,
+    "schedule": "wsd",
+    "warmup_frac": 0.02,
+    "cooldown_frac": 0.25,
+    "slw": true,
+    "slw_frac": 0.25,
+    "slw_min": 64,
+    "grow_zero_id": false,
+    "grow_frac": 0.3,
+    "grow2d_mode": "hadamard_zero",
+    "grow2d_stages_json": "[{\"until_frac\": 0.4, \"d\": 128, \"n_layer\": 3, \"n_head\": 2}, {\"until_frac\": 0.7, \"d\": 128, \"n_layer\": 6, \"n_head\": 2}, {\"until_frac\": 1.0, \"d\": 256, \"n_layer\": 6, \"n_head\": 4}]",
+    "grow2d_transport": true,
+    "grow2d_dynamic_lr": true,
+    "grow2d_sym_noise": 0.05,
+    "grow2d_rewarm_frac": 0.02,
+    "v3_mod_type": "",
+    "v3_mod_cap": 0.5,
+    "v3_mod_anneal_start": 0.72,
+    "v3_mod_anneal_end": 0.85,
+    "v3_fast_mtp": false,
+    "v3_mtp_weight": 0.15,
+    "v3_latent_jepa": false,
+    "v3_jepa_weight": 0.08,
+    "v3_goldilocks": false,
+    "v3_head_mode": "grad_70",
+    "rholoss": false,
+    "rho_ref_frac": 0.02,
+    "z_loss_coeff": 0.0,
+    "precision": "bf16",
+    "eval_every_flops": 4375000000000.0,
+    "save_ckpt": true,
+    "model": {
+      "vocab": 16384,
+      "d": 256,
+      "n_layer": 6,
+      "n_head": 4,
+      "seq": 512,
+      "mlp_type": "gelu",
+      "use_qk_norm": false,
+      "use_grad_ckpt": false
+    }
+  },
+  "curve": [
+    [
+      0.0,
+      2.6702880859375e-05,
+      3.402938957815122,
+      3.468864273884269
+    ],
+    [
+      4412487499776.0,
+      6.974146604537964,
+      2.2949655035378353,
+      2.35155986334036
+    ],
+    [
+      8850807717888.0,
+      13.887014865875244,
+      2.1531316276703687,
+      2.184394613242615
+    ],
+    [
+      13186086469632.0,
+      19.936028480529785,
+      2.080509338424807,
+      2.0956572074272866
+    ],
+    [
+      17521667211264.0,
+      25.912716388702393,
+      2.034881126646962,
+      2.0315650226298736
+    ],
+    [
+      21961509961728.0,
+      31.908225059509277,
+      2.0076856898877855,
+      1.9939352717107843
+    ],
+    [
+      26400471908352.0,
+      38.18797850608826,
+      1.983706625757621,
+      1.9643697050498625
+    ],
+    [
+      30652036546560.0,
+      44.015087604522705,
+      1.963914626666325,
+      1.9364121399333756
+    ],
+    [
+      35570445189120.0,
+      45.98075032234192,
+      1.956543732473522,
+      1.9266382854800972
+    ],
+    [
+      39505172103168.0,
+      47.5404691696167,
+      1.9490636141732787,
+      1.918624336395121
+    ],
+    [
+      44423580745728.0,
+      49.4614839553833,
+      1.968768369553435,
+      1.8533787461288849
+    ]
+  ],
+  "val_bpb": {
+    "web": 1.968768369553435,
+    "edu": 1.8533787461288849,
+    "wiki": 2.2807638904265213,
+    "code": 3.6901289930444965,
+    "stories": 1.8496239939753392
+  },
+  "val_p90": {
+    "web": 2.2687914633262998,
+    "edu": 2.223944853557719,
+    "wiki": 2.5136782368421273,
+    "code": 4.228742839142163,
+    "stories": 1.9595536204109603
+  },
+  "mean_5dom_bpb": 2.3285327986257354,
+  "steps": 268,
+  "used_flops": 44423580745728.0,
+  "tokens_seen": 4390912,
+  "train_seconds": 49.4614839553833,
+  "total_seconds": 67.60917687416077,
+  "peak_vram_mb": 1341.947904,
+  "params_nonemb": 4718592,
+  "params_total": 8912896,
+  "state_dict_match": true,
+  "proxy_flops_frac": 0.0,
+  "grow_before_bpb": null,
+  "grow_after_bpb": null,
+  "grow_events": [
+    {
+      "stage": 1,
+      "frac": 0.40049525054317714,
+      "d": 128,
+      "n_layer": 6,
+      "n_head": 2,
+      "web_before": 2.034881126646962,
+      "web_after": 2.034881126646962
+    },
+    {
+      "stage": 2,
+      "frac": 0.7006179782070857,
+      "d": 256,
+      "n_layer": 6,
+      "n_head": 4,
+      "web_before": 1.963896733259393,
+      "web_after": 1.963914626666325
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "recipe": "openfrugal_hopper_fp8",
+  "description": "Cloud Hopper/Blackwell deployment profile for OpenFrugal-Dense v1 using NVIDIA TransformerEngine FP8 linear GEMMs + FSDP/DDP",
+  "base_recipe": "configs/openfrugal_v1_full.json",
+  "precision": "fp8_te",
+  "transformer_engine": {
+    "recipe": "DelayedScaling",
+    "fp8_format": "HYBRID",
+    "amax_history_len": 16,
+    "amax_compute_algo": "max",
+    "keep_bf16_layers": ["emb.weight", "lm_head"]
+  },
+  "distributed": {
+    "strategy": "FSDP_HYBRID_SHARD",
+    "zero_stage": 2,
+    "activation_checkpointing": false,
+    "torch_compile": true
+  },
+  "expected_hardware_multiplier_vs_bf16": "1.3x-1.6x on H100/H200 (2.0x-2.8x on Blackwell NVFP4)"
+}

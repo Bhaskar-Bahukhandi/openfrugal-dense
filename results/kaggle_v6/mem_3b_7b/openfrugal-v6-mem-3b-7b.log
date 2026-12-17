@@ -1,0 +1,69 @@
+[{"stream_name":"stdout","time":11.052335376,"data":"=== Environment ===\n"}
+,{"stream_name":"stdout","time":11.330073746,"data":"GPU: Tesla T4 VRAM_GB: 15.64 cap: (7, 5) count: 2\n"}
+,{"stream_name":"stdout","time":28.157108525,"data":".........................................                                [100%]\n"}
+,{"stream_name":"stdout","time":28.157138753,"data":"41 passed in 14.38s\n"}
+,{"stream_name":"stdout","time":43.638708096,"data":"  0.51B  (0.46B) | base_2023          -\u003e 9168 MB GPU | 2412 MB RSS (458 ms)\n"}
+,{"stream_name":"stdout","time":69.176067556,"data":"  0.51B  (0.46B) | v4_pure_gpu        -\u003e 2829 MB GPU | 2492 MB RSS (4193 ms)\n"}
+,{"stream_name":"stdout","time":93.681576512,"data":"  0.51B  (0.46B) | v5_8bit_fused_gpu  -\u003e 2690 MB GPU | 2492 MB RSS (3907 ms)\n"}
+,{"stream_name":"stdout","time":120.544902176,"data":"  0.51B  (0.46B) | v5_8bit_fused_cpu  -\u003e 2078 MB GPU | 2531 MB RSS (4359 ms)\n"}
+,{"stream_name":"stdout","time":147.09750219,"data":"  0.51B  (0.46B) | v5_4bit_fused_gpu  -\u003e 2469 MB GPU | 2492 MB RSS (4510 ms)\n"}
+,{"stream_name":"stdout","time":174.280255162,"data":"  0.51B  (0.46B) | v5_4bit_fused_cpu  -\u003e 2078 MB GPU | 2492 MB RSS (4513 ms)\n"}
+,{"stream_name":"stdout","time":189.519066158,"data":"  1.04B  (0.89B) | base_2023          -\u003e OOM\n"}
+,{"stream_name":"stdout","time":249.591188834,"data":"  1.04B  (0.89B) | v4_pure_gpu        -\u003e 5073 MB GPU | 4198 MB RSS (12284 ms)\n"}
+,{"stream_name":"stdout","time":303.626330102,"data":"  1.04B  (0.89B) | v5_8bit_fused_gpu  -\u003e 4269 MB GPU | 4198 MB RSS (10745 ms)\n"}
+,{"stream_name":"stdout","time":359.551355527,"data":"  1.04B  (0.89B) | v5_8bit_fused_cpu  -\u003e 3207 MB GPU | 4198 MB RSS (10912 ms)\n"}
+,{"stream_name":"stdout","time":415.135360653,"data":"  1.04B  (0.89B) | v5_4bit_fused_gpu  -\u003e 3876 MB GPU | 4199 MB RSS (11216 ms)\n"}
+,{"stream_name":"stdout","time":471.501762993,"data":"  1.04B  (0.89B) | v5_4bit_fused_cpu  -\u003e 3207 MB GPU | 4198 MB RSS (11206 ms)\n"}
+,{"stream_name":"stdout","time":471.57461306,"data":"  1.52B  (1.10B) | base_2023          -\u003e OOM (skipped larger)\n"}
+,{"stream_name":"stdout","time":551.869803314,"data":"  1.52B  (1.10B) | v4_pure_gpu        -\u003e 6057 MB GPU | 5035 MB RSS (16745 ms)\n"}
+,{"stream_name":"stdout","time":631.313496072,"data":"  1.52B  (1.10B) | v5_8bit_fused_gpu  -\u003e 5346 MB GPU | 5035 MB RSS (16971 ms)\n"}
+,{"stream_name":"stdout","time":713.251234028,"data":"  1.52B  (1.10B) | v5_8bit_fused_cpu  -\u003e 4076 MB GPU | 5035 MB RSS (17304 ms)\n"}
+,{"stream_name":"stdout","time":794.246707452,"data":"  1.52B  (1.10B) | v5_4bit_fused_gpu  -\u003e 4885 MB GPU | 5035 MB RSS (17363 ms)\n"}
+,{"stream_name":"stdout","time":876.691603972,"data":"  1.52B  (1.10B) | v5_4bit_fused_cpu  -\u003e 4076 MB GPU | 5035 MB RSS (17621 ms)\n"}
+,{"stream_name":"stdout","time":876.792845065,"data":"  2.06B  (1.45B) | base_2023          -\u003e OOM (skipped larger)\n"}
+,{"stream_name":"stdout","time":982.720396296,"data":"  2.06B  (1.45B) | v4_pure_gpu        -\u003e 7865 MB GPU | 6407 MB RSS (22098 ms)\n"}
+,{"stream_name":"stdout","time":1087.051009422,"data":"  2.06B  (1.45B) | v5_8bit_fused_gpu  -\u003e 6467 MB GPU | 6407 MB RSS (22028 ms)\n"}
+,{"stream_name":"stdout","time":1194.212343683,"data":"  2.06B  (1.45B) | v5_8bit_fused_cpu  -\u003e 4831 MB GPU | 6407 MB RSS (22375 ms)\n"}
+,{"stream_name":"stdout","time":1300.733759029,"data":"  2.06B  (1.45B) | v5_4bit_fused_gpu  -\u003e 5839 MB GPU | 6407 MB RSS (22504 ms)\n"}
+,{"stream_name":"stdout","time":1408.843995266,"data":"  2.06B  (1.45B) | v5_4bit_fused_cpu  -\u003e 4831 MB GPU | 6408 MB RSS (22811 ms)\n"}
+,{"stream_name":"stdout","time":1408.935050837,"data":"  3.02B  (2.08B) | base_2023          -\u003e OOM (skipped larger)\n"}
+,{"stream_name":"stdout","time":1589.186115107,"data":"  3.02B  (2.08B) | v4_pure_gpu        -\u003e 11187 MB GPU | 8894 MB RSS (38721 ms)\n"}
+,{"stream_name":"stdout","time":1761.141578214,"data":"  3.02B  (2.08B) | v5_8bit_fused_gpu  -\u003e 8852 MB GPU | 8894 MB RSS (37801 ms)\n"}
+,{"stream_name":"stdout","time":1938.005857053,"data":"  3.02B  (2.08B) | v5_8bit_fused_cpu  -\u003e 6513 MB GPU | 8894 MB RSS (38455 ms)\n"}
+,{"stream_name":"stdout","time":2113.011770399,"data":"  3.02B  (2.08B) | v5_4bit_fused_gpu  -\u003e 7883 MB GPU | 8894 MB RSS (38659 ms)\n"}
+,{"stream_name":"stdout","time":2289.965177916,"data":"  3.02B  (2.08B) | v5_4bit_fused_cpu  -\u003e 6513 MB GPU | 8894 MB RSS (38947 ms)\n"}
+,{"stream_name":"stdout","time":2290.052631891,"data":"  4.06B  (2.77B) | base_2023          -\u003e OOM (skipped larger)\n"}
+,{"stream_name":"stdout","time":2557.613131951,"data":"  4.06B  (2.77B) | v4_pure_gpu        -\u003e 14844 MB GPU | 11646 MB RSS (59875 ms)\n"}
+,{"stream_name":"stdout","time":2819.147691558,"data":"  4.06B  (2.77B) | v5_8bit_fused_gpu  -\u003e 11416 MB GPU | 11645 MB RSS (59877 ms)\n"}
+,{"stream_name":"stdout","time":3086.445149569,"data":"  4.06B  (2.77B) | v5_8bit_fused_cpu  -\u003e 8309 MB GPU | 11645 MB RSS (60650 ms)\n"}
+,{"stream_name":"stdout","time":3351.848880637,"data":"  4.06B  (2.77B) | v5_4bit_fused_gpu  -\u003e 10118 MB GPU | 11645 MB RSS (60826 ms)\n"}
+,{"stream_name":"stdout","time":3620.150364896,"data":"  4.06B  (2.77B) | v5_4bit_fused_cpu  -\u003e 8309 MB GPU | 11646 MB RSS (61443 ms)\n"}
+,{"stream_name":"stdout","time":3620.236855368,"data":"  5.04B  (3.46B) | base_2023          -\u003e OOM (skipped larger)\n"}
+,{"stream_name":"stdout","time":3668.956308288,"data":"  5.04B  (3.46B) | v4_pure_gpu        -\u003e OOM\n"}
+,{"stream_name":"stdout","time":4034.515232807,"data":"  5.04B  (3.46B) | v5_8bit_fused_gpu  -\u003e 14043 MB GPU | 14365 MB RSS (85329 ms)\n"}
+,{"stream_name":"stdout","time":4414.032555325,"data":"  5.04B  (3.46B) | v5_8bit_fused_cpu  -\u003e 10183 MB GPU | 14364 MB RSS (87791 ms)\n"}
+,{"stream_name":"stdout","time":4784.793554719,"data":"  5.04B  (3.46B) | v5_4bit_fused_gpu  -\u003e 12458 MB GPU | 14364 MB RSS (86679 ms)\n"}
+,{"stream_name":"stdout","time":5158.812088795,"data":"  5.04B  (3.46B) | v5_4bit_fused_cpu  -\u003e 10183 MB GPU | 14364 MB RSS (87140 ms)\n"}
+,{"stream_name":"stdout","time":5158.916966398,"data":"  5.91B  (5.91B) | base_2023          -\u003e OOM (skipped larger)\n"}
+,{"stream_name":"stdout","time":5158.917004234,"data":"  5.91B  (5.91B) | v4_pure_gpu        -\u003e OOM (skipped larger)\n"}
+,{"stream_name":"stdout","time":5235.695744167,"data":"  5.91B  (5.91B) | v5_8bit_fused_gpu  -\u003e OOM\n"}
+,{"stream_name":"stdout","time":5312.695904431,"data":"  5.91B  (5.91B) | v5_8bit_fused_cpu  -\u003e OOM\n"}
+,{"stream_name":"stdout","time":5389.551639232,"data":"  5.91B  (5.91B) | v5_4bit_fused_gpu  -\u003e OOM\n"}
+,{"stream_name":"stdout","time":5466.669555178,"data":"  5.91B  (5.91B) | v5_4bit_fused_cpu  -\u003e OOM\n"}
+,{"stream_name":"stdout","time":5466.793487024,"data":"  6.97B  (6.97B) | base_2023          -\u003e OOM (skipped larger)\n"}
+,{"stream_name":"stdout","time":5466.793521278,"data":"  6.97B  (6.97B) | v4_pure_gpu        -\u003e OOM (skipped larger)\n"}
+,{"stream_name":"stdout","time":5466.793526993,"data":"  6.97B  (6.97B) | v5_8bit_fused_gpu  -\u003e OOM (skipped larger)\n"}
+,{"stream_name":"stdout","time":5466.793531696,"data":"  6.97B  (6.97B) | v5_8bit_fused_cpu  -\u003e OOM (skipped larger)\n"}
+,{"stream_name":"stdout","time":5466.79353613,"data":"  6.97B  (6.97B) | v5_4bit_fused_gpu  -\u003e OOM (skipped larger)\n"}
+,{"stream_name":"stdout","time":5466.793540258,"data":"  6.97B  (6.97B) | v5_4bit_fused_cpu  -\u003e OOM (skipped larger)\n"}
+,{"stream_name":"stdout","time":5897.949614843,"data":"LIVE_1_5B_CHECK: {\"params_total\": 1097164800, \"dtype\": \"torch.float16\", \"steps\": 25, \"loss_start\": 10.80239486694336, \"loss_end\": 0.0023338114842772484, \"losses_sample\": [10.8024, 5.4336, 0.3518, 0.0796, 0.013, 0.0059, 0.0023, 0.0023], \"peak_vram_mb\": 4075.515392, \"peak_rss_mb\": 5130.292, \"total_seconds\": 418.120902299881}\n"}
+,{"stream_name":"stderr","time":5916.585462972,"data":"W1216 16:32:53.815000 7 torch/_inductor/utils.py:1731] [0/0] Not enough SMs to use max_autotune_gemm mode\n"}
+,{"stream_name":"stdout","time":5938.086442521,"data":"COMPILE_BENCH: {\"eager\": {\"ms_per_step\": 162.09514935811362}, \"compiled\": {\"ms_per_step\": 90.07743994394939}}\n"}
+,{"stream_name":"stdout","time":5938.088555622,"data":"Saved /kaggle/working/v6_kaggle_vram_probe.json\n"}
+,{"stream_name":"stderr","time":5942.946658512,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":5942.946688405,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":5943.159167837,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":5943.159205862,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":5943.918248319,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":5944.869944724,"data":"[NbConvertApp] Writing 340845 bytes to __results__.html\n"}
+]

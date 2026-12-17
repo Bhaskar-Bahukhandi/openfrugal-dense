@@ -1,0 +1,56 @@
+{
+  "recipe": "openfrugal_v3_3dgrow",
+  "description": "OpenFrugal-Dense v3 (3D Joint Growth: Width x Depth x Unbiased Importance-Sampled Output Head): hadamard_zero 2D growth (0.40/0.70/1.00) + grad_70 Horvitz-Thompson sampled vocab head + PolarNorMuon + C-AdamW + WSD + SLW (0% extra final inference memory, state_dict_match == True)",
+  "corpus_tracks": {
+    "track_a_self": {
+      "corpus": "self_curated_web",
+      "anneal_corpus": ""
+    },
+    "track_b_full": {
+      "corpus": "edu_mix",
+      "anneal_corpus": "anneal_mix"
+    }
+  },
+  "tokenizer": "std_bpe_16k",
+  "lr": 0.001,
+  "muon_lr": 0.02,
+  "opt_type": "polar",
+  "use_cautious_adam": true,
+  "normuon": true,
+  "cwd": true,
+  "split_qkv": true,
+  "ns_steps": 5,
+  "schedule": "wsd",
+  "warmup_frac": 0.02,
+  "cooldown_frac": 0.25,
+  "slw": true,
+  "slw_frac": 0.25,
+  "slw_min": 64,
+  "grow_zero_id": false,
+  "grow2d_mode": "hadamard_zero",
+  "grow2d_transport": true,
+  "grow2d_dynamic_lr": true,
+  "grow2d_rewarm_frac": 0.02,
+  "v3_head_mode": "grad_70",
+  "grad_70_head_schedule": [
+    {"until_frac": 0.40, "k_head": 512, "k_neg": 512},
+    {"until_frac": 0.70, "k_head": 1024, "k_neg": 512},
+    {"until_frac": 1.00, "k_head": 0, "k_neg": 0, "note": "exact full vocab V=16384"}
+  ],
+  "depth_first_3stage_fracs": [0.40, 0.70, 1.00],
+  "scale_stages_example_scale_l": [
+    {"until_frac": 0.40, "d": 256, "n_layer": 4, "n_head": 4},
+    {"until_frac": 0.70, "d": 256, "n_layer": 8, "n_head": 4},
+    {"until_frac": 1.00, "d": 512, "n_layer": 8, "n_head": 8}
+  ],
+  "precision": "bf16",
+  "model": {
+    "vocab": 16384,
+    "d": 512,
+    "n_layer": 8,
+    "n_head": 8,
+    "seq": 512,
+    "mlp_type": "gelu",
+    "use_qk_norm": false
+  }
+}

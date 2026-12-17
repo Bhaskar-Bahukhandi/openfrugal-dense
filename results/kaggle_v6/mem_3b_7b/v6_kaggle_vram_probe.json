@@ -1,0 +1,488 @@
+{
+  "gpu_name": "Tesla T4",
+  "gpu_vram_mb": 15636.037632,
+  "gpu_cap": [
+    7,
+    5
+  ],
+  "configs": [
+    {
+      "label": "0.51B",
+      "d": 1280,
+      "n_layer": 22,
+      "n_head": 16,
+      "n_kv_head": 4,
+      "params_total": 458645760,
+      "params_nonemb": 376725760
+    },
+    {
+      "label": "1.04B",
+      "d": 1536,
+      "n_layer": 32,
+      "n_head": 24,
+      "n_kv_head": 6,
+      "params_total": 891127296,
+      "params_nonemb": 792823296
+    },
+    {
+      "label": "1.52B",
+      "d": 2048,
+      "n_layer": 22,
+      "n_head": 16,
+      "n_kv_head": 4,
+      "params_total": 1097164800,
+      "params_nonemb": 966092800
+    },
+    {
+      "label": "2.06B",
+      "d": 2048,
+      "n_layer": 30,
+      "n_head": 16,
+      "n_kv_head": 4,
+      "params_total": 1448470528,
+      "params_nonemb": 1317398528
+    },
+    {
+      "label": "3.02B",
+      "d": 2560,
+      "n_layer": 28,
+      "n_head": 20,
+      "n_kv_head": 4,
+      "params_total": 2076981760,
+      "params_nonemb": 1913141760
+    },
+    {
+      "label": "4.06B",
+      "d": 3072,
+      "n_layer": 26,
+      "n_head": 24,
+      "n_kv_head": 6,
+      "params_total": 2773122048,
+      "params_nonemb": 2576514048
+    },
+    {
+      "label": "5.04B",
+      "d": 3584,
+      "n_layer": 24,
+      "n_head": 28,
+      "n_kv_head": 7,
+      "params_total": 3461000704,
+      "params_nonemb": 3231624704
+    },
+    {
+      "label": "5.91B",
+      "d": 4096,
+      "n_layer": 32,
+      "n_head": 32,
+      "n_kv_head": 8,
+      "params_total": 5907943424,
+      "params_nonemb": 5645799424
+    },
+    {
+      "label": "6.97B",
+      "d": 4096,
+      "n_layer": 38,
+      "n_head": 32,
+      "n_kv_head": 8,
+      "params_total": 6966530048,
+      "params_nonemb": 6704386048
+    }
+  ],
+  "rows": {
+    "0.51B": {
+      "base_2023": {
+        "status": "ok",
+        "params_total": 458645760,
+        "params_nonemb": 376725760,
+        "peak_vram_mb": 9167.553024,
+        "peak_rss_mb": 2411.772,
+        "ms_per_step": 458.4592580795288
+      },
+      "v4_pure_gpu": {
+        "status": "ok",
+        "params_total": 458645760,
+        "params_nonemb": 376725760,
+        "peak_vram_mb": 2828.782592,
+        "peak_rss_mb": 2492.292,
+        "ms_per_step": 4193.20011138916
+      },
+      "v5_8bit_fused_gpu": {
+        "status": "ok",
+        "params_total": 458645760,
+        "params_nonemb": 376725760,
+        "peak_vram_mb": 2689.637376,
+        "peak_rss_mb": 2492.24,
+        "ms_per_step": 3906.993865966797
+      },
+      "v5_8bit_fused_cpu": {
+        "status": "ok",
+        "params_total": 458645760,
+        "params_nonemb": 376725760,
+        "peak_vram_mb": 2077.601792,
+        "peak_rss_mb": 2531.196,
+        "ms_per_step": 4358.954071998596
+      },
+      "v5_4bit_fused_gpu": {
+        "status": "ok",
+        "params_total": 458645760,
+        "params_nonemb": 376725760,
+        "peak_vram_mb": 2468.571136,
+        "peak_rss_mb": 2492.32,
+        "ms_per_step": 4509.989976882935
+      },
+      "v5_4bit_fused_cpu": {
+        "status": "ok",
+        "params_total": 458645760,
+        "params_nonemb": 376725760,
+        "peak_vram_mb": 2077.601792,
+        "peak_rss_mb": 2492.216,
+        "ms_per_step": 4512.689232826233
+      }
+    },
+    "1.04B": {
+      "base_2023": {
+        "status": "oom",
+        "error": "CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 8.81 MiB is free. Including non-PyTorch memory, this process has 14.55 GiB memory ",
+        "peak_rss_mb": 4102.004
+      },
+      "v4_pure_gpu": {
+        "status": "ok",
+        "params_total": 891127296,
+        "params_nonemb": 792823296,
+        "peak_vram_mb": 5073.25952,
+        "peak_rss_mb": 4198.44,
+        "ms_per_step": 12284.07371044159
+      },
+      "v5_8bit_fused_gpu": {
+        "status": "ok",
+        "params_total": 891127296,
+        "params_nonemb": 792823296,
+        "peak_vram_mb": 4268.806656,
+        "peak_rss_mb": 4198.348,
+        "ms_per_step": 10745.160341262817
+      },
+      "v5_8bit_fused_cpu": {
+        "status": "ok",
+        "params_total": 891127296,
+        "params_nonemb": 792823296,
+        "peak_vram_mb": 3206.726144,
+        "peak_rss_mb": 4198.028,
+        "ms_per_step": 10912.017464637756
+      },
+      "v5_4bit_fused_gpu": {
+        "status": "ok",
+        "params_total": 891127296,
+        "params_nonemb": 792823296,
+        "peak_vram_mb": 3875.918336,
+        "peak_rss_mb": 4198.52,
+        "ms_per_step": 11216.153740882874
+      },
+      "v5_4bit_fused_cpu": {
+        "status": "ok",
+        "params_total": 891127296,
+        "params_nonemb": 792823296,
+        "peak_vram_mb": 3206.726144,
+        "peak_rss_mb": 4198.28,
+        "ms_per_step": 11206.285953521729
+      }
+    },
+    "1.52B": {
+      "base_2023": {
+        "status": "oom_skipped_larger"
+      },
+      "v4_pure_gpu": {
+        "status": "ok",
+        "params_total": 1097164800,
+        "params_nonemb": 966092800,
+        "peak_vram_mb": 6056.644608,
+        "peak_rss_mb": 5034.564,
+        "ms_per_step": 16745.43583393097
+      },
+      "v5_8bit_fused_gpu": {
+        "status": "ok",
+        "params_total": 1097164800,
+        "params_nonemb": 966092800,
+        "peak_vram_mb": 5346.39872,
+        "peak_rss_mb": 5034.776,
+        "ms_per_step": 16970.7533121109
+      },
+      "v5_8bit_fused_cpu": {
+        "status": "ok",
+        "params_total": 1097164800,
+        "params_nonemb": 966092800,
+        "peak_vram_mb": 4075.515392,
+        "peak_rss_mb": 5034.76,
+        "ms_per_step": 17303.988933563232
+      },
+      "v5_4bit_fused_gpu": {
+        "status": "ok",
+        "params_total": 1097164800,
+        "params_nonemb": 966092800,
+        "peak_vram_mb": 4884.782592,
+        "peak_rss_mb": 5034.696,
+        "ms_per_step": 17363.12448978424
+      },
+      "v5_4bit_fused_cpu": {
+        "status": "ok",
+        "params_total": 1097164800,
+        "params_nonemb": 966092800,
+        "peak_vram_mb": 4075.515392,
+        "peak_rss_mb": 5034.716,
+        "ms_per_step": 17620.58115005493
+      }
+    },
+    "2.06B": {
+      "base_2023": {
+        "status": "oom_skipped_larger"
+      },
+      "v4_pure_gpu": {
+        "status": "ok",
+        "params_total": 1448470528,
+        "params_nonemb": 1317398528,
+        "peak_vram_mb": 7864.578048,
+        "peak_rss_mb": 6407.452,
+        "ms_per_step": 22098.14405441284
+      },
+      "v5_8bit_fused_gpu": {
+        "status": "ok",
+        "params_total": 1448470528,
+        "params_nonemb": 1317398528,
+        "peak_vram_mb": 6467.056128,
+        "peak_rss_mb": 6407.44,
+        "ms_per_step": 22028.483152389526
+      },
+      "v5_8bit_fused_cpu": {
+        "status": "ok",
+        "params_total": 1448470528,
+        "params_nonemb": 1317398528,
+        "peak_vram_mb": 4831.13728,
+        "peak_rss_mb": 6407.276,
+        "ms_per_step": 22374.619245529175
+      },
+      "v5_4bit_fused_gpu": {
+        "status": "ok",
+        "params_total": 1448470528,
+        "params_nonemb": 1317398528,
+        "peak_vram_mb": 5838.867968,
+        "peak_rss_mb": 6407.332,
+        "ms_per_step": 22504.363775253296
+      },
+      "v5_4bit_fused_cpu": {
+        "status": "ok",
+        "params_total": 1448470528,
+        "params_nonemb": 1317398528,
+        "peak_vram_mb": 4831.13728,
+        "peak_rss_mb": 6407.552,
+        "ms_per_step": 22811.226844787598
+      }
+    },
+    "3.02B": {
+      "base_2023": {
+        "status": "oom_skipped_larger"
+      },
+      "v4_pure_gpu": {
+        "status": "ok",
+        "params_total": 2076981760,
+        "params_nonemb": 1913141760,
+        "peak_vram_mb": 11186.999296,
+        "peak_rss_mb": 8894.5,
+        "ms_per_step": 38720.90208530426
+      },
+      "v5_8bit_fused_gpu": {
+        "status": "ok",
+        "params_total": 2076981760,
+        "params_nonemb": 1913141760,
+        "peak_vram_mb": 8852.353536,
+        "peak_rss_mb": 8894.444,
+        "ms_per_step": 37801.363825798035
+      },
+      "v5_8bit_fused_cpu": {
+        "status": "ok",
+        "params_total": 2076981760,
+        "params_nonemb": 1913141760,
+        "peak_vram_mb": 6513.043968,
+        "peak_rss_mb": 8894.42,
+        "ms_per_step": 38454.82647418976
+      },
+      "v5_4bit_fused_gpu": {
+        "status": "ok",
+        "params_total": 2076981760,
+        "params_nonemb": 1913141760,
+        "peak_vram_mb": 7882.92864,
+        "peak_rss_mb": 8894.168,
+        "ms_per_step": 38659.03735160828
+      },
+      "v5_4bit_fused_cpu": {
+        "status": "ok",
+        "params_total": 2076981760,
+        "params_nonemb": 1913141760,
+        "peak_vram_mb": 6513.043968,
+        "peak_rss_mb": 8894.488,
+        "ms_per_step": 38946.80154323578
+      }
+    },
+    "4.06B": {
+      "base_2023": {
+        "status": "oom_skipped_larger"
+      },
+      "v4_pure_gpu": {
+        "status": "ok",
+        "params_total": 2773122048,
+        "params_nonemb": 2576514048,
+        "peak_vram_mb": 14843.998208,
+        "peak_rss_mb": 11645.856,
+        "ms_per_step": 59875.20253658295
+      },
+      "v5_8bit_fused_gpu": {
+        "status": "ok",
+        "params_total": 2773122048,
+        "params_nonemb": 2576514048,
+        "peak_vram_mb": 11416.3328,
+        "peak_rss_mb": 11645.448,
+        "ms_per_step": 59877.39098072052
+      },
+      "v5_8bit_fused_cpu": {
+        "status": "ok",
+        "params_total": 2773122048,
+        "params_nonemb": 2576514048,
+        "peak_vram_mb": 8309.39904,
+        "peak_rss_mb": 11645.496,
+        "ms_per_step": 60650.39122104645
+      },
+      "v5_4bit_fused_gpu": {
+        "status": "ok",
+        "params_total": 2773122048,
+        "params_nonemb": 2576514048,
+        "peak_vram_mb": 10117.725696,
+        "peak_rss_mb": 11645.468,
+        "ms_per_step": 60826.43151283264
+      },
+      "v5_4bit_fused_cpu": {
+        "status": "ok",
+        "params_total": 2773122048,
+        "params_nonemb": 2576514048,
+        "peak_vram_mb": 8309.39904,
+        "peak_rss_mb": 11645.52,
+        "ms_per_step": 61442.58499145508
+      }
+    },
+    "5.04B": {
+      "base_2023": {
+        "status": "oom_skipped_larger"
+      },
+      "v4_pure_gpu": {
+        "status": "oom",
+        "error": "CUDA out of memory. Tried to allocate 132.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 72.81 MiB is free. Including non-PyTorch memory, this process has 14.49 GiB memor",
+        "peak_rss_mb": 14364.664
+      },
+      "v5_8bit_fused_gpu": {
+        "status": "ok",
+        "params_total": 3461000704,
+        "params_nonemb": 3231624704,
+        "peak_vram_mb": 14042.608128,
+        "peak_rss_mb": 14364.552,
+        "ms_per_step": 85328.82308959961
+      },
+      "v5_8bit_fused_cpu": {
+        "status": "ok",
+        "params_total": 3461000704,
+        "params_nonemb": 3231624704,
+        "peak_vram_mb": 10183.033344,
+        "peak_rss_mb": 14364.46,
+        "ms_per_step": 87791.16547107697
+      },
+      "v5_4bit_fused_gpu": {
+        "status": "ok",
+        "params_total": 3461000704,
+        "params_nonemb": 3231624704,
+        "peak_vram_mb": 12458.132992,
+        "peak_rss_mb": 14364.488,
+        "ms_per_step": 86678.65335941315
+      },
+      "v5_4bit_fused_cpu": {
+        "status": "ok",
+        "params_total": 3461000704,
+        "params_nonemb": 3231624704,
+        "peak_vram_mb": 10183.033344,
+        "peak_rss_mb": 14364.196,
+        "ms_per_step": 87139.8800611496
+      }
+    },
+    "5.91B": {
+      "base_2023": {
+        "status": "oom_skipped_larger"
+      },
+      "v4_pure_gpu": {
+        "status": "oom_skipped_larger"
+      },
+      "v5_8bit_fused_gpu": {
+        "status": "oom",
+        "error": "CUDA out of memory. Tried to allocate 500.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 262.81 MiB is free. Including non-PyTorch memory, this process has 14.30 GiB memo",
+        "peak_rss_mb": 23955.208
+      },
+      "v5_8bit_fused_cpu": {
+        "status": "oom",
+        "error": "CUDA out of memory. Tried to allocate 500.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 262.81 MiB is free. Including non-PyTorch memory, this process has 14.30 GiB memo",
+        "peak_rss_mb": 23955.336
+      },
+      "v5_4bit_fused_gpu": {
+        "status": "oom",
+        "error": "CUDA out of memory. Tried to allocate 500.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 262.81 MiB is free. Including non-PyTorch memory, this process has 14.30 GiB memo",
+        "peak_rss_mb": 23955.372
+      },
+      "v5_4bit_fused_cpu": {
+        "status": "oom",
+        "error": "CUDA out of memory. Tried to allocate 500.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 262.81 MiB is free. Including non-PyTorch memory, this process has 14.30 GiB memo",
+        "peak_rss_mb": 23955.352
+      }
+    },
+    "6.97B": {
+      "base_2023": {
+        "status": "oom_skipped_larger"
+      },
+      "v4_pure_gpu": {
+        "status": "oom_skipped_larger"
+      },
+      "v5_8bit_fused_gpu": {
+        "status": "oom_skipped_larger"
+      },
+      "v5_8bit_fused_cpu": {
+        "status": "oom_skipped_larger"
+      },
+      "v5_4bit_fused_gpu": {
+        "status": "oom_skipped_larger"
+      },
+      "v5_4bit_fused_cpu": {
+        "status": "oom_skipped_larger"
+      }
+    }
+  },
+  "live_1_5b_check": {
+    "params_total": 1097164800,
+    "dtype": "torch.float16",
+    "steps": 25,
+    "loss_start": 10.80239486694336,
+    "loss_end": 0.0023338114842772484,
+    "losses_sample": [
+      10.8024,
+      5.4336,
+      0.3518,
+      0.0796,
+      0.013,
+      0.0059,
+      0.0023,
+      0.0023
+    ],
+    "peak_vram_mb": 4075.515392,
+    "peak_rss_mb": 5130.292,
+    "total_seconds": 418.120902299881
+  },
+  "compile_bench": {
+    "eager": {
+      "ms_per_step": 162.09514935811362
+    },
+    "compiled": {
+      "ms_per_step": 90.07743994394939
+    }
+  }
+}

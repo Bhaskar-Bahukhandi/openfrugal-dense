@@ -1,0 +1,44 @@
+{
+  "winner_key": "grad_70",
+  "head_mode": "grad_70",
+  "stages": [
+    [
+      0.4,
+      128,
+      3,
+      2
+    ],
+    [
+      0.7,
+      128,
+      6,
+      2
+    ],
+    [
+      1.0,
+      256,
+      6,
+      4
+    ]
+  ],
+  "shootout": [
+    {
+      "name": "ch_v4_grad70_050",
+      "mean_5dom_bpb": 1.7365873359050064,
+      "train_seconds": 3993.972562789917,
+      "tokens_seen": 279937024
+    },
+    {
+      "name": "ch_v4_early40_050",
+      "mean_5dom_bpb": 1.750276381994102,
+      "train_seconds": 3325.243392467499,
+      "tokens_seen": 178159616
+    },
+    {
+      "name": "ch_v4_early25_050",
+      "mean_5dom_bpb": 1.7537319100752922,
+      "train_seconds": 2696.5101325511932,
+      "tokens_seen": 130564096
+    }
+  ]
+}

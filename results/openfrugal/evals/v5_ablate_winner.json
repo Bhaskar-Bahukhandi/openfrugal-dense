@@ -1,0 +1,39 @@
+{
+  "chosen_state_bits": 32,
+  "chosen_fused_backward": false,
+  "runs": {
+    "ch_v5_bal_025": {
+      "mean_5dom_bpb": 1.7583589623524254,
+      "web": 1.57878108017189,
+      "edu": 1.4366648810676992,
+      "code": 2.5407780421163917,
+      "stories": 1.4368224559155651,
+      "train_seconds": 2889.4183266162872,
+      "peak_vram_mb": 1145.245696,
+      "peak_rss_mb": 2327.564288,
+      "lawa_used": true
+    },
+    "ch_v5_4bit_fused_025": {
+      "mean_5dom_bpb": 4.240024318074212,
+      "web": 3.4050392599171104,
+      "edu": 3.3552008678546645,
+      "code": 7.274618649274919,
+      "stories": 3.721921933367341,
+      "train_seconds": 4332.000548839569,
+      "peak_vram_mb": 1136.595968,
+      "peak_rss_mb": 2327.564288,
+      "lawa_used": true
+    },
+    "ch_v5_raw_025": {
+      "mean_5dom_bpb": 1.7711830105025972,
+      "web": 1.567090727454177,
+      "edu": 1.4723062859028626,
+      "code": 2.596609115034896,
+      "stories": 1.4109335525807591,
+      "train_seconds": 1662.9260292053223,
+      "peak_vram_mb": 1188.728832,
+      "peak_rss_mb": 2327.564288,
+      "lawa_used": true
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "recipe": "openfrugal_v6_llama_universal",
+  "description": "OpenFrugal-Dense v6: Universal Llama-3/Qwen architecture (GQA + SwiGLU + learned RMSNorm + untied lm_head + QK-Norm + RoPE) with exact hadamard_zero 2D growth, grad_70 Sampled Head, 2D-only MuonMix, LAWA, FP16 multi-optimizer GradScaler guard, and fused 4-bit/8-bit single-GPU 3.46B memory tiers (0% inference overhead, state_dict_match == True)",
+  "architecture": {
+    "family": "llama3_qwen_dense",
+    "mlp_type": "swiglu",
+    "use_qk_norm": true,
+    "use_learned_rmsnorm": true,
+    "tie_embeddings": false,
+    "gqa_ratio": "4:1",
+    "example_25m_scale": {
+      "vocab": 16384,
+      "d": 384,
+      "n_layer": 8,
+      "n_head": 8,
+      "n_kv_head": 2,
+      "seq": 512,
+      "params_total": 24975744,
+      "params_nonemb": 12392832
+    },
+    "example_3_5b_t4_verified": {
+      "vocab": 32000,
+      "d": 3584,
+      "n_layer": 24,
+      "n_head": 28,
+      "n_kv_head": 7,
+      "seq": 512,
+      "params_total": 3461000704,
+      "params_nonemb": 3231624704,
+      "peak_vram_mb_8bit_fused_cpu": 10183.0,
+      "peak_vram_mb_4bit_fused_gpu": 12458.1
+    }
+  },
+  "grow2d_stages": [
+    {"until_frac": 0.40, "d": 192, "n_layer": 4, "n_head": 4, "n_kv_head": 1},
+    {"until_frac": 0.70, "d": 192, "n_layer": 8, "n_head": 4, "n_kv_head": 1},
+    {"until_frac": 1.00, "d": 384, "n_layer": 8, "n_head": 8, "n_kv_head": 2}
+  ],
+  "corpus_tracks": {
+    "track_a_raw_algo_2_15x": {
+      "corpus": "raw_web_200m",
+      "mix_corpus": "",
+      "mix_corpus_prob": 0.0,
+      "anneal_corpus": "",
+      "anneal_mix_prob": 1.0,
+      "verified_iso_flop_mult": 2.1541,
+      "verified_mean5_100": 1.5862,
+      "verified_tost_pass": "5/5"
+    },
+    "track_b_balanced_curated_2_52x": {
+      "corpus": "edu_mix_200m",
+      "mix_corpus": "raw_web_200m",
+      "mix_corpus_prob": 0.50,
+      "anneal_corpus": "anneal_mix_50m",
+      "anneal_mix_prob": 0.50,
+      "verified_iso_flop_mult": 2.5236,
+      "verified_mean5_100": 1.5724,
+      "verified_tost_pass": "4/5"
+    }
+  },
+  "memory_tiers": {
+    "tier_compute_chinchilla_fp16_or_bf16": {
+      "note": "Highest convergence quality with multi-optimizer finite-grad_norm GradScaler guard on Turing/Volta FP16 or native BF16 on Ampere+",
+      "opt_state_bits": 32,
+      "fused_backward": false,
+      "opt_cpu_offload": false,
+      "use_compile": true
+    },
+    "tier_t4_3_5b_8bit_fused_cpu": {
+      "note": "Verified on 16GB Tesla T4: trains 3.46B Llama-3/Qwen in 10,183 MB GPU VRAM (14,364 MB RSS) and 1.10B in 4,076 MB VRAM",
+      "opt_state_bits": 8,
+      "fused_backward": true,
+      "opt_cpu_offload": true,
+      "use_chunked_ce": true,
+      "ce_chunk_size": 1024
+    },
+    "tier_t4_3_5b_4bit_grasp_gpu": {
+      "note": "Zero CPU offload on 16GB T4: trains 3.46B Llama-3/Qwen purely on GPU in 12,458 MB VRAM",
+      "opt_state_bits": 4,
+      "fused_backward": true,
+      "opt_cpu_offload": false,
+      "use_chunked_ce": true,
+      "ce_chunk_size": 1024
+    }
+  },
+  "tokenizer": "std_bpe_16k",
+  "batch_tokens": 16384,
+  "stage01_batch_tokens": 32768,
+  "stage01_batch_end_frac": 0.70,
+  "micro_tokens": 8192,
+  "lr": 0.001,
+  "muon_lr": 0.02,
+  "muon_wd": 0.05,
+  "opt_type": "polar",
+  "use_cautious_adam": true,
+  "normuon": true,
+  "cwd": true,
+  "split_qkv": true,
+  "ns_steps": 5,
+  "ademamix_alpha": 1.0,
+  "ademamix_beta3": 0.999,
+  "ademamix_t_alpha": 500,
+  "ademamix_2d_only": true,
+  "use_lawa": true,
+  "lawa_start_frac": 0.70,
+  "lawa_every_steps": 20,
+  "schedule": "wsd",
+  "warmup_frac": 0.02,
+  "cooldown_frac": 0.25,
+  "slw": true,
+  "slw_frac": 0.25,
+  "slw_min": 64,
+  "grow2d_mode": "hadamard_zero",
+  "grow2d_transport": true,
+  "grow2d_dynamic_lr": true,
+  "grow2d_sym_noise": 0.05,
+  "grow2d_rewarm_frac": 0.02,
+  "v3_head_mode": "grad_70"
+}

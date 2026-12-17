@@ -1,0 +1,316 @@
+{
+  "configs": [
+    {
+      "label": "125.83M",
+      "d": 768,
+      "n_layer": 16,
+      "n_head": 12,
+      "params_total": 125829120,
+      "params_nonemb": 113246208
+    },
+    {
+      "label": "268.44M",
+      "d": 1024,
+      "n_layer": 20,
+      "n_head": 16,
+      "params_total": 268435456,
+      "params_nonemb": 251658240
+    },
+    {
+      "label": "520.09M",
+      "d": 1024,
+      "n_layer": 40,
+      "n_head": 16,
+      "params_total": 520093696,
+      "params_nonemb": 503316480
+    },
+    {
+      "label": "650.12M",
+      "d": 1280,
+      "n_layer": 32,
+      "n_head": 20,
+      "params_total": 650117120,
+      "params_nonemb": 629145600
+    },
+    {
+      "label": "805.31M",
+      "d": 1536,
+      "n_layer": 28,
+      "n_head": 24,
+      "params_total": 817889280,
+      "params_nonemb": 792723456
+    },
+    {
+      "label": "1.044B",
+      "d": 1536,
+      "n_layer": 36,
+      "n_head": 24,
+      "params_total": 1044381696,
+      "params_nonemb": 1019215872
+    },
+    {
+      "label": "1.391B",
+      "d": 1792,
+      "n_layer": 36,
+      "n_head": 28,
+      "params_total": 1416626176,
+      "params_nonemb": 1387266048
+    }
+  ],
+  "rows": {
+    "125.83M": {
+      "v4_pure_gpu": {
+        "status": "ok",
+        "params_total": 125829120,
+        "params_nonemb": 113246208,
+        "peak_vram_mb": 934.7328,
+        "peak_rss_mb": 2251.587584,
+        "ms_per_step": 826.200803120931
+      },
+      "v4_cpu_offload": {
+        "status": "ok",
+        "params_total": 125829120,
+        "params_nonemb": 113246208,
+        "peak_vram_mb": 781.70624,
+        "peak_rss_mb": 2480.90624,
+        "ms_per_step": 948.2231140136719
+      },
+      "v5_4bit_fused_gpu": {
+        "status": "ok",
+        "params_total": 125829120,
+        "params_nonemb": 113246208,
+        "peak_vram_mb": 865.74336,
+        "peak_rss_mb": 2291.32288,
+        "ms_per_step": 1047.1978982289631
+      },
+      "v5_4bit_fused_cpu": {
+        "status": "ok",
+        "params_total": 125829120,
+        "params_nonemb": 113246208,
+        "peak_vram_mb": 781.706752,
+        "peak_rss_mb": 2427.908096,
+        "ms_per_step": 1072.311004002889
+      }
+    },
+    "268.44M": {
+      "v4_pure_gpu": {
+        "status": "ok",
+        "params_total": 268435456,
+        "params_nonemb": 251658240,
+        "peak_vram_mb": 1628.742656,
+        "peak_rss_mb": 2216.132608,
+        "ms_per_step": 1785.1050694783528
+      },
+      "v4_cpu_offload": {
+        "status": "ok",
+        "params_total": 268435456,
+        "params_nonemb": 251658240,
+        "peak_vram_mb": 1284.547584,
+        "peak_rss_mb": 2462.101504,
+        "ms_per_step": 1956.5367698669434
+      },
+      "v5_4bit_fused_gpu": {
+        "status": "ok",
+        "params_total": 268435456,
+        "params_nonemb": 251658240,
+        "peak_vram_mb": 1389.065728,
+        "peak_rss_mb": 2210.217984,
+        "ms_per_step": 2107.0385773976645
+      },
+      "v5_4bit_fused_cpu": {
+        "status": "ok",
+        "params_total": 268435456,
+        "params_nonemb": 251658240,
+        "peak_vram_mb": 1225.811456,
+        "peak_rss_mb": 2422.448128,
+        "ms_per_step": 2156.6290060679116
+      }
+    },
+    "520.09M": {
+      "v4_pure_gpu": {
+        "status": "ok",
+        "params_total": 520093696,
+        "params_nonemb": 503316480,
+        "peak_vram_mb": 2897.732608,
+        "peak_rss_mb": 2889.474048,
+        "ms_per_step": 3466.4876461029053
+      },
+      "v4_cpu_offload": {
+        "status": "ok",
+        "params_total": 520093696,
+        "params_nonemb": 503316480,
+        "peak_vram_mb": 2291.917824,
+        "peak_rss_mb": 2888.876032,
+        "ms_per_step": 3798.7722555796304
+      },
+      "v5_4bit_fused_gpu": {
+        "status": "ok",
+        "params_total": 520093696,
+        "params_nonemb": 503316480,
+        "peak_vram_mb": 2038.609408,
+        "peak_rss_mb": 2889.601024,
+        "ms_per_step": 4255.721092224121
+      },
+      "v5_4bit_fused_cpu": {
+        "status": "ok",
+        "params_total": 520093696,
+        "params_nonemb": 503316480,
+        "peak_vram_mb": 1729.865216,
+        "peak_rss_mb": 2888.68352,
+        "ms_per_step": 4378.373622894287
+      }
+    },
+    "650.12M": {
+      "v4_pure_gpu": {
+        "status": "ok",
+        "params_total": 650117120,
+        "params_nonemb": 629145600,
+        "peak_vram_mb": 3717.00224,
+        "peak_rss_mb": 3419.840512,
+        "ms_per_step": 9440.301815668741
+      },
+      "v4_cpu_offload": {
+        "status": "ok",
+        "params_total": 650117120,
+        "params_nonemb": 629145600,
+        "peak_vram_mb": 2953.732096,
+        "peak_rss_mb": 3419.09504,
+        "ms_per_step": 5321.5939203898115
+      },
+      "v5_4bit_fused_gpu": {
+        "status": "ok",
+        "params_total": 650117120,
+        "params_nonemb": 629145600,
+        "peak_vram_mb": 2541.500928,
+        "peak_rss_mb": 3419.123712,
+        "ms_per_step": 5671.413103739421
+      },
+      "v5_4bit_fused_cpu": {
+        "status": "ok",
+        "params_total": 650117120,
+        "params_nonemb": 629145600,
+        "peak_vram_mb": 2157.684224,
+        "peak_rss_mb": 3419.72992,
+        "ms_per_step": 5772.839864095052
+      }
+    },
+    "805.31M": {
+      "v4_pure_gpu": {
+        "status": "ok",
+        "params_total": 817889280,
+        "params_nonemb": 792723456,
+        "peak_vram_mb": 4713.94816,
+        "peak_rss_mb": 0.0,
+        "ms_per_step": 16415.176073710125
+      },
+      "v4_cpu_offload": {
+        "status": "ok",
+        "params_total": 817889280,
+        "params_nonemb": 792723456,
+        "peak_vram_mb": 3811.388416,
+        "peak_rss_mb": 0.0,
+        "ms_per_step": 22230.76804478963
+      },
+      "v5_4bit_fused_gpu": {
+        "status": "ok",
+        "params_total": 817889280,
+        "params_nonemb": 792723456,
+        "peak_vram_mb": 3126.738432,
+        "peak_rss_mb": 4110.249984,
+        "ms_per_step": 7238.724072774251
+      },
+      "v5_4bit_fused_cpu": {
+        "status": "ok",
+        "params_total": 817889280,
+        "params_nonemb": 792723456,
+        "peak_vram_mb": 2661.59872,
+        "peak_rss_mb": 4110.381056,
+        "ms_per_step": 7372.608423233032
+      }
+    },
+    "1.044B": {
+      "v4_pure_gpu": {
+        "status": "ok",
+        "params_total": 1044381696,
+        "params_nonemb": 1019215872,
+        "peak_vram_mb": 5863.891968,
+        "peak_rss_mb": 0.0,
+        "ms_per_step": 29788.819948832195
+      },
+      "v4_cpu_offload": {
+        "status": "ok",
+        "params_total": 1044381696,
+        "params_nonemb": 1019215872,
+        "peak_vram_mb": 4721.847296,
+        "peak_rss_mb": 0.0,
+        "ms_per_step": 31232.466459274292
+      },
+      "v5_4bit_fused_gpu": {
+        "status": "ok",
+        "params_total": 1044381696,
+        "params_nonemb": 1019215872,
+        "peak_vram_mb": 3730.384384,
+        "peak_rss_mb": 5003.247616,
+        "ms_per_step": 10799.05907313029
+      },
+      "v5_4bit_fused_cpu": {
+        "status": "ok",
+        "params_total": 1044381696,
+        "params_nonemb": 1019215872,
+        "peak_vram_mb": 3115.02592,
+        "peak_rss_mb": 5001.568256,
+        "ms_per_step": 13198.716481526693
+      },
+      "v5_8bit_fused_gpu": {
+        "status": "ok",
+        "params_total": 1044381696,
+        "params_nonemb": 1019215872,
+        "peak_vram_mb": 4223.370752,
+        "peak_rss_mb": 5002.907648,
+        "ms_per_step": 37018.532037734985
+      },
+      "v5_8bit_fused_cpu": {
+        "status": "ok",
+        "params_total": 1044381696,
+        "params_nonemb": 1019215872,
+        "peak_vram_mb": 3115.02592,
+        "peak_rss_mb": 5001.220096,
+        "ms_per_step": 10344.907681147257
+      }
+    },
+    "1.391B": {
+      "v4_pure_gpu": {
+        "status": "ok",
+        "params_total": 1416626176,
+        "params_nonemb": 1387266048,
+        "peak_vram_mb": 7944.307712,
+        "peak_rss_mb": 0.0,
+        "ms_per_step": 86903.54959170024
+      },
+      "v4_cpu_offload": {
+        "status": "ok",
+        "params_total": 1416626176,
+        "params_nonemb": 1387266048,
+        "peak_vram_mb": 6424.434688,
+        "peak_rss_mb": 0.0,
+        "ms_per_step": 93813.82075945537
+      },
+      "v5_4bit_fused_gpu": {
+        "status": "ok",
+        "params_total": 1416626176,
+        "params_nonemb": 1387266048,
+        "peak_vram_mb": 5521.45408,
+        "peak_rss_mb": 0.0,
+        "ms_per_step": 100799.74969228108
+      },
+      "v5_4bit_fused_cpu": {
+        "status": "ok",
+        "params_total": 1416626176,
+        "params_nonemb": 1387266048,
+        "peak_vram_mb": 4731.738112,
+        "peak_rss_mb": 0.0,
+        "ms_per_step": 91562.1263186137
+      }
+    }
+  }
+}
